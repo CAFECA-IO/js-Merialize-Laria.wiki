@@ -101,7 +101,7 @@ insertNode():
 ```
 insertNode(leafValue) {
     const index = totalLeavesCount;
-    call update(index, leafValue, true);
+    call updateNode(index, leafValue, true);
     totalLeavesCount = totalLeavesCount + 1;
 }
 ```
