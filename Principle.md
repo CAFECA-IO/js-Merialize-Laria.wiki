@@ -127,7 +127,7 @@ getRoot(): string {
 }
 ```
 
-traverse()
+traverse():
 ```
 // traverse from leaf to root with handler for target node and sibling node
 traverse(leafIndex: number, callback(level: number, currentNodeIndex: number, siblingNodeIndex: number) => void) {
@@ -153,7 +153,7 @@ traverse(leafIndex: number, callback(level: number, currentNodeIndex: number, si
 
 ### Prover
 // Todo
-proof() 
+proof():
 ```
 proof()
 ```
