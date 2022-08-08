@@ -122,7 +122,10 @@ updateNode():
 ```
 updateNode()
 ```
-
+traverse()
+```
+traverse()
+```
 ### Prover
 ### Verifier
 
