@@ -93,6 +93,10 @@ const Keccak = require('@cafeca/keccak');
 const keccak256 = new Keccak('keccak256'); 
 ```
 ### Merkle Tree related function
+updateNode():
+```
+updateNode()
+```
 insertNode():
 ```
 insertNode() {
@@ -118,10 +122,7 @@ getRoot(): string {
   return nodeStorage.get(MerkleTree.indexToKey(levels, 0)) || zeros[levels];
 }
 ```
-updateNode():
-```
-updateNode()
-```
+
 traverse()
 ```
 traverse()
