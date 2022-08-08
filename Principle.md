@@ -132,6 +132,7 @@ getRoot(): string {
 }
 ```
 
+// remove
 traverse():
 ```
 // traverse from leaf to root with handler for target node and sibling node
