@@ -86,6 +86,7 @@ class MerkleTree {
 }
 
 ```
+// Todo
 ### Hash
 在 Merkle Tree 的定義中，我們會使用到 Hash，而此處使用到的 Hash 我們採用先前開發的 js-Keccak-Laria 中的 keccak 256 hash function
 ```
@@ -95,7 +96,8 @@ const keccak256 = new Keccak('keccak256');
 ### Merkle Tree related function
 updateNode():
 ```
-updateNode()
+updateNode() {
+}
 ```
 insertNode():
 ```
@@ -127,10 +129,31 @@ getRoot(): string {
 
 traverse()
 ```
-traverse()
+// traverse from leaf to root with handler for target node and sibling node
+traverse(leafIndex: number, callback(level: number, currentNodeIndex: number, siblingNodeIndex: number) => void) {
+  
+  // store current node index
+  let currentNodeIndex = leafIndex;
+  
+  // loop node index in certain level 
+  for loop i < levels:
+    let siblingNodeIndex;
+    if (currentNodeIndex % 2 === 0) {
+      siblingNodeIndex = currentNodeIndex + 1;
+    } else {
+      siblingNodeIndex = currentNodeIndex - 1;
+    }
+
+    callback(i, currentIndex, siblingIndex);
+    // 上層繼續
+    currentNodeIndex = Math.floor(currentNodeIndex / 2);
+  }
+}
 ```
+
 ### Prover
-proof()
+// Todo
+proof() 
 ```
 proof()
 ```
