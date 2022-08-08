@@ -130,5 +130,7 @@ traverse()
 traverse()
 ```
 ### Prover
-### Verifier
-
+proof()
+```
+proof()
+```
