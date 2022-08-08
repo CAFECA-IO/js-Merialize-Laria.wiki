@@ -94,7 +94,7 @@ hashMerkle(leftString, rightString):
 const Keccak = require('@cafeca/keccak');
 const keccak256 = new Keccak('keccak256'); 
 hashMerkle(leftString: string, rightString: string) {
-    return keccak256.update([BigInt(leftString),BigInt(rightString)).digest('hex');
+    return keccak256.update([BigInt(leftString),BigInt(rightString)]).digest('hex');
 }
 
 ```
