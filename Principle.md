@@ -35,6 +35,7 @@ class MerkleTree {
   nodeStorage: Map<string, string>;
   zeros: string[];
   totalLeavesCounts: number;
+  dataValueBlock: string[];
   
   // we can replace defaultHashFunction with any hash function we want to use for making hash value
   constructor(nodeElements: string[] = [], hashFunction = defaultHashFunction) {
@@ -46,6 +47,8 @@ class MerkleTree {
     // Store node value
     nodeStorage = new Map();
     totalLeavesCounts = 0;
+    // for sort
+    dataValueBlock = string[];
     
     // initialize the tree with zero value in the elemet
     push zero value to zeros[]
@@ -105,36 +108,37 @@ hashMerkle(leftString: string, rightString: string) {
 
 ```
 ### Merkle Tree related function
-updateNode():
+
 ```
-updateNode() {
-}
+insertNodes():
 ```
-insertNode():
-```
-insertNode(leafValue) {
-    const index = totalLeavesCount;
-    call updateNode(index, leafValue, true);
-    totalLeavesCount = totalLeavesCount + 1;
+insertNodes(leafValue: string[]) {
+    // add values
+    add leafValue to dataValueBlock list
+    // totalLeavesCount = totalLeavesCount + leafValue.length
+    totalLeavesCount = totalLeavesCount + leafValue.length;
+    // call sort and re-build Merkle-Tree
+    call sort();
 }
 ```
 getIndex():
 ```
-getIndex(targetValue){
+getIndex(targetHashValue){
   find targetValue in NodeStorage
   return targetValue index;
 }
 ```
-indexToKey(levels, index):
+indexToValue(index):
 ```
-indexToKey(levels, index): string {
-  return levels+"-"+index;
+indexToKey(index): string {
+  return NodeStorage[index];
 }
 ```
 getRoot():
 ```
 getRoot(): string {
-  return nodeStorage.get(MerkleTree.indexToKey(levels, 0)) || zeros[levels];
+  // get root hash (index = 0)
+  return nodeStorage.get(0);
 }
 ```
 removeNodes(index: number): string {
@@ -143,7 +147,16 @@ removeNodes(index: number): string {
 removeNodes(): string {
 }
 ```
-// remove
+
+sort(): 
+```
+sort(nodeElement: string[]) {
+    sort nodeElement;
+    // re-build merkleTree again
+    processMerkleTree(nodeElement, nodeElement.length, keccak256);
+}
+```
+
 traverse():
 ```
 // traverse from leaf to root with handler for target node and sibling node
