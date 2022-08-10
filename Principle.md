@@ -136,7 +136,7 @@ indexToKey(index): string {
 }
 ```
 
-getRoot():
+getRoot(): string
 ```
 getRoot(): string {
   // get root hash (index = 0)
@@ -144,8 +144,7 @@ getRoot(): string {
 }
 ```
 
-removeNodes(index: number): string {
-}
+removeNodes(index: number): string 
 ```
 removeNodes(index: number): string {
    use index to map hash value and find target nodes;
