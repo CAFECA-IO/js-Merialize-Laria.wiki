@@ -37,13 +37,14 @@ class MerkleTree {
   totalLeavesCounts: number;
   
   // we can replace defaultHashFunction with any hash function we want to use for making hash value
-  constructor(levels: number, nodeElements: string[] = [], hashFunction = defaultHashFunction) {
-  
+  constructor(nodeElements: string[] = [], hashFunction = defaultHashFunction) {
+    // Todo -> 分群
+    
     // set levels, hashfunction, nodeStorage Map object, zero list and totalLeavesCounts
-    levels = levels;
+    levels = 0;
     hashLeftAndRight = hashFunction;
+    // Store node value
     nodeStorage = new Map();
-    zeros = [];
     totalLeavesCounts = 0;
     
     // initialize the tree with zero value in the elemet
@@ -63,8 +64,10 @@ class MerkleTree {
       // 遍歷 Elements 和放進 nodeStorage
       for each nodeElements and set the nodeStorage;
       
-      // set level = 1;
-      level++;
+      calculate (2^n - nodeElements length   for n=0,1,2...,10) 最小正數 result  
+
+      // set levels = n;
+      levels = n (from upper calculation);
       
       // set node's index in level
       set NodesInLevel;
