@@ -164,7 +164,12 @@ sort(nodeElement: string[]) {
     processMerkleTree(nodeElement, nodeElement.length, keccak256);
 }
 ```
-
+processMerkleTree(nodeElement, nodeElement.length, keccak256):
+```
+processMerkleTree(nodeElement, nodeElement.length, keccak256){
+// ++ Todo
+}
+```
 traverse():
 ```
 // traverse from leaf to root with handler for target node and sibling node
