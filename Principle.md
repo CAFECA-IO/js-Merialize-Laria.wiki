@@ -109,7 +109,6 @@ hashMerkle(leftString: string, rightString: string) {
 ```
 ### Merkle Tree related function
 
-```
 insertNodes():
 ```
 insertNodes(leafValue: string[]) {
@@ -121,19 +120,22 @@ insertNodes(leafValue: string[]) {
     call sort();
 }
 ```
-getIndex():
+
+getIndex(targetHashValue):
 ```
-getIndex(targetHashValue){
+getIndex(targetHashValue) {
   find targetValue in NodeStorage
   return targetValue index;
 }
 ```
+
 indexToValue(index):
 ```
 indexToKey(index): string {
   return NodeStorage[index];
 }
 ```
+
 getRoot():
 ```
 getRoot(): string {
@@ -141,10 +143,17 @@ getRoot(): string {
   return nodeStorage.get(0);
 }
 ```
+
 removeNodes(index: number): string {
 }
 ```
-removeNodes(): string {
+removeNodes(index: number): string {
+   use index to map hash value and find target nodes;
+   update dataValueBlock node to 0;
+   update node's value to keccak256('0');
+   level = node's level;
+   for loop util index = 0: 
+       hash with siblings and store to parent node;  
 }
 ```
 
