@@ -109,12 +109,20 @@ hashMerkle(leftString: string, rightString: string) {
 ### Merkle Tree related function
 
 insertNodes():
+// add leaf to 證據珠
 ```
-insertNodes(leafValue: string[]) {
+insertNodes(leafValue: Buffer []) {
     // add values
-    add leafValue to dataValueBlock list
+    add leafValue to nodeStorage
     // totalLeavesCount = totalLeavesCount + leafValue.length
     totalLeavesCount = totalLeavesCount + leafValue.length;
+    // do caculation again
+    if (Buffer contains 0 value):
+        for loop to store hash to parents until no siblings:
+            store Hash(Buffer,siblings)
+            store Hash to parents
+    else:
+        re-build tree;
 }
 ```
 
@@ -154,10 +162,29 @@ removeNodes(index: number): string {
 ```
 
 ### Prover
-// Todo
-proof():
+// 檢測 tree 是否有被竄改
+proof(root_hash):
 ```
-proof()
+proof(root_hash){
+    const rootHash = Hash(nodeStorage[1], nodeStorage[2])
+    if root_hash === rootHash:
+        return true;
+    else:
+        return false;
+}
+```
+// 檢測某 index 的 node 是否存在在樹上
+proofIndexNode(index):
+
+```
+proofIndexNode(index){
+    for loop to parents until reach the root:
+        do Hash(index of node's hash ,siblings hash);
+    if roothash!= previous root hash:
+        return false;
+    else:
+        return true;
+}
 ```
 ----
 ### Data 存放 - Consistent Hashing ring
