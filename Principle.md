@@ -38,7 +38,7 @@ Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(�
 傳統的 Hashing 可能就無法如 Consistent hasing 一樣，確保 hasing 的一致性，反而可能會造成像是移除一個 hash 就必須重新處理映射關係的問題。
 
 不過就我們的情況來看，與上述原理說明不同的是，我們採用的 hash function 最後會產出 64 bits 的 hash，而非 32 bits。
-另外，因為 hash 出的值我們需要確保為 64 bit，故我們的 hash function 採取的是 keccak256 取前 64 bits。
+另外，因為 hash 出的值我們需要確保為 64 bit，而我們的 hash function 採取的是 keccak256 取前 64 bits。
 
 ## Definition
 ### 證據樹
