@@ -51,35 +51,23 @@ class MerkleTree {
   // set type of tree elements
   zeroValue = 0;
   levels: number;
-  hashLeftAndRight: (left: string, right: string) => string;
-  nodeStorage: Map<string, string>;
-  zeros: string[];
+  nodeStorage: Buffer []; // index and value
   totalLeavesCounts: number;
-  dataValueBlock: string[];
+  groupNumber: 0;
   
   // we can replace defaultHashFunction with any hash function we want to use for making hash value
-  constructor(nodeElements: string[] = [], hashFunction = defaultHashFunction) {
-    // Todo -> 分群
+  constructor( groupNumber: number, nodeElements: buffer | string, hashFunction = defaultHashFunction) {
     
     // set levels, hashfunction, nodeStorage Map object, zero list and totalLeavesCounts
     levels = 0;
     hashLeftAndRight = hashFunction;
     // Store node value
-    nodeStorage = new Map();
+    nodeStorage = [];
     totalLeavesCounts = 0;
-    // for sort
-    dataValueBlock = string[];
-    
-    // initialize the tree with zero value in the elemet
-    push zero value to zeros[]
-   
-    let currentZeroNode = this.zeroValue;
-    for loop i < levels:
-      currentZeroNode = this.hashLeftAndRight(currentZeroNode, currentZeroNode);
-      this.zeros.push(currentZeroNode);
+    nodeElementsLen = nodeElementsLen * 4;
     
     if (nodeElements.length > 0):
-    
+      
       // set totalLeavesCounts, level
       set totalLeavesCounts = nodeElements.length;
       set level = 0;
@@ -87,7 +75,7 @@ class MerkleTree {
       // 遍歷 Elements 和放進 nodeStorage
       for each nodeElements and set the nodeStorage;
       
-      calculate (2^n - nodeElements length   for n=0,1,2...,10) 最小正數 result  
+      calculate (2^n - nodeElements length   for n=0,1,2...,20) 最小正數 result  
 
       // set levels = n;
       levels = n (from upper calculation);
@@ -96,19 +84,10 @@ class MerkleTree {
       set NodesInLevel;
       
       // 遍歷 Merkle tree
-      for loop level <= levels:
-        for loop i < NodesInLevel:
-          // set leftkey, leftNode, rightKey, rightNode
-          leftKey = MerleTree's leftNode key;
-          leftNode = MerleTree's leftNode;
-          rightKey = MerleTree's rightNode key;
-          rightNode = MerleTree's rightNode;
-          // put leftNode and rightNode in hash function
-          set node = hashFunction(leftNode, rightNode);
-          NodeStorage.set(node's Merkle tree key , node)
-        
-        // 結束完一層進行上一層
-        NodesInLevel = Math.ceil(NodesInLevel / 2);
+      const dataHashes = getObjectHash();
+      // 使用廣度優先排序 並由最後一層做到第一層
+      for loop to store dataHashes:
+          use dataHashes to do hash and store hash in nodeStorage;
       
    }
    
@@ -136,8 +115,6 @@ insertNodes(leafValue: string[]) {
     add leafValue to dataValueBlock list
     // totalLeavesCount = totalLeavesCount + leafValue.length
     totalLeavesCount = totalLeavesCount + leafValue.length;
-    // call sort and re-build Merkle-Tree
-    call sort();
 }
 ```
 
@@ -173,44 +150,6 @@ removeNodes(index: number): string {
    level = node's level;
    for loop util index = 0: 
        hash with siblings and store to parent node;  
-}
-```
-
-sort(): 
-```
-sort(nodeElement: string[]) {
-    sort nodeElement;
-    // re-build merkleTree again
-    processMerkleTree(nodeElement, nodeElement.length, keccak256);
-}
-```
-processMerkleTree(nodeElement, nodeElement.length, keccak256):
-```
-processMerkleTree(nodeElement, nodeElement.length, keccak256){
-// ++ Todo
-}
-```
-traverse():
-```
-// traverse from leaf to root with handler for target node and sibling node
-traverse(leafIndex: number, callback(level: number, currentNodeIndex: number, siblingNodeIndex: number) => void) {
-  
-  // store current node index
-  let currentNodeIndex = leafIndex;
-  
-  // loop node index in certain level 
-  for loop i < levels:
-    let siblingNodeIndex;
-    if (currentNodeIndex % 2 === 0) {
-      siblingNodeIndex = currentNodeIndex + 1;
-    } else {
-      siblingNodeIndex = currentNodeIndex - 1;
-    }
-
-    callback(i, currentIndex, siblingIndex);
-    // 上層繼續
-    currentNodeIndex = Math.floor(currentNodeIndex / 2);
-  }
 }
 ```
 
@@ -379,4 +318,9 @@ function removeGroupNode( nodename (ex: group_1)) {
 
 }
 ```
-
+getObjectHash(): string[] 
+```
+getObjectHash(): string[] {
+    return this.objectNodes;
+}
+```
