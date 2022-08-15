@@ -239,13 +239,27 @@ Class DataHashRing {
     }
 
     // pseudocode is down below
+    keccakHash(s) function,
+    buildHashRing(datalist) function,
     addDataNode() function,    
     concatDataNodes() function,
-    locate() function,
-    keccakHash(s) function,
-    buildKeys() function
+    getElementHash(value) function,
+    getElementValue(hash) function,
+    removeNode() function,
     
+}
+```
 
+keccakHash(s):
+```
+function keccakHash(string | Buffer) {
+    let result;
+    // 取前 64 bits
+    if string:
+        result = string.slice(0,64);
+    if Buffer:
+        result = Buffer.slice(0,64);
+    return result;
 }
 ```
 
@@ -279,10 +293,10 @@ function buildHashRing(datalist) {
 
 addDataNode:
 ```
-function addDataNode( DataElements: Array (not Empty array) ) {
+function addDataNode( dataElements: Array (not Empty array) ) {
 
     // concatDataNodes 
-    elements = this.concatDataNodes(new Array(), DataElements);
+    elements = this.concatDataNodes(new Array(), dataElements);
 
     // transfer elements to hash and store in nodes
     for element in elements:
@@ -291,7 +305,8 @@ function addDataNode( DataElements: Array (not Empty array) ) {
         KeyHashMap[keccakHash(element)] = element;
         // nodeCount contains object node and data node
         this.nodeCount += 1;
-    
+    // sort nodes to node is in the correct space
+    sort nodes;
     return this;
 
 }
@@ -324,17 +339,44 @@ function getElementHash( value ) {
 
 }
 ```
-
-keccakHash(s):
+getElementValue:
 ```
-function keccakHash(string | Buffer) {
-    let result;
-    // 取前 64 bits
-    if string:
-        result = string.slice(0,64);
-    if Buffer:
-        result = Buffer.slice(0,64);
-    return result;
+function getElementValue(elementHash) {
+    find elementHash in which range of objectNodes;
+    // find elementHash
+    for i in objectNodes range:
+        if(find elementHash in nodes) {
+            return keyHashMap[elementHash];
+        }
+    // if no value, return -1
+    return -1;
+}
+```
+
+removeNode:
+```
+function removeGroupNode( nodename (ex: group_1)) {
+    
+    // remove object nodes from nodes
+    for( var i = 0; i < nodes.length; i++){ 
+        if ( nodes[i] === this.keccakHash(nodename) ) { 
+            nodes.splice(i, 1); 
+            // node is removed
+            return true;
+        }
+    }
+    // remove group node in objecNode
+    for( var i = 0; i < objecNode.length; i++){ 
+        if ( nodes[i] === this.keccakHash(nodename) ) { 
+            nodes.splice(i, 1); 
+            // node is removed
+            return true;
+        }
+    }
+    // delete objectNode in HashMap
+    
+    return this
+
 }
 ```
 
