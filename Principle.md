@@ -226,10 +226,10 @@ Class Consistent ring data structure:
 ```
 Class DataHashRing {
 
-    nodes: null,               // list of node objects
-    nodeKeys: null,            // list of control points for each node
-    keyMap: null,              // control point to node map
-    keys: null,                // array of sorted control points
+    nodes: null,               // list of all nodes 
+    keyNodes: null,            // list of group nodes (分群 nodes)
+    keyHashMap: null,          // key hash map {"0x1679..(64bits)": dataBuffer, "0x178u..": 1, ...}
+    nodeCount: 0,              // all node count
     
     // pseudocode is down below
     addDataNode() function,    
@@ -253,7 +253,7 @@ function addDataNode( DataElements: Array (not Empty array) ) {
     for element in elements:
         add keccakHash(element) to nodes;
         // add nodes hash map in HashMap
-        HashMap[keccakHash(element)] = element;
+        KeyHashMap[keccakHash(element)] = element;
         // All nodes contains object node and data node
         this.nodeCount += 1;
     
