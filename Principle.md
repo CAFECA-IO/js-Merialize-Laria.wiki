@@ -49,7 +49,7 @@ Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(�
 class MerkleTree {
   
   // set type of tree elements
-  zeroValue = zero value;
+  zeroValue = 0;
   levels: number;
   hashLeftAndRight: (left: string, right: string) => string;
   nodeStorage: Map<string, string>;
@@ -222,3 +222,65 @@ proof()
 ```
 ----
 ### Data 存放 - Consistent Hashing ring
+// return the index of the node that handles resource name
+_locate:
+```
+function _locate( name ) {
+    if (this._needKeyMap) this._buildKeyMap(this._weightDefault);
+    if (typeof name !== 'string') name = "" + name
+    if (!this._keys) this._buildKeys()
+    var h = this._hash(name)
+
+    // scaling up the hash distributes better for larger _range values
+    h = h << 5
+
+    // the mod counters the lsbyte too closely tracking the input suffix
+    h = h % this._range
+
+    return this._absearch(this._keys, h)
+}
+```
+
+
+_hash:
+```
+function _pjwHash(s) {
+    var len = s.length
+    var g, h = 0
+    // TODO: speed up the hash computation for long strings
+    // the hash does not have to be perfect, just well distributed
+    for (var i=0; i<len; i++) {
+        h = (h << 4) + s.charCodeAt(i)
+        g = h & 0xff000000          // isolate high 4 bits and overflow
+        // PJW grabs bits 28..31 and xors them into the high nybble bits 4-7
+        // we grab bits 24-28 and xor them into the low nybble bits 0-3,
+        // seems to result in a less poor distribution taken mod 2^N, N>3.
+        if (g) {
+            h &= ~g                 // clear high 4 bits
+            h ^= (g >>> 24)         // xor high 4 bits into low byte
+        }
+    }
+    // for well distributed input, h has a good distribution in the lsb`s
+    // but for correlated input eg /a[0-9]+/ it is skewed and caller must fix
+    // Taking h % prime seems to work well, esp for smallish primes (1009, 10007)
+    // Conversely, taking h % 2^N (N>3) results in a very skewed distribution.
+    return h
+}
+```
+
+```
+function buildKeys( ) {
+
+    let nodeKeys;
+    let keys = new Array()
+    for (let i = 0; i < this._nodeKeys.length; i++) {
+        nodeKeys = this._nodeKeys[i]
+        for (let j = 0; j < nodeKeys.length; j++) {
+            keys.push(nodeKeys[j])
+        }
+    }
+    // sort
+    keys.sort(function(a,b){ return stringToInteger(a) - stringToInteger(b) })
+    return this._keys = keys
+}
+```
