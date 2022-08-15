@@ -36,6 +36,7 @@ Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(�
 ![](https://i.imgur.com/1FJb38r.png)
 
 不過就我們的情況來看，與上述原理說明不同的是，我們採用的 hash function 最後會產出 64 bits 的 hash，而非 32 bits。
+另外，因為 hash 出的值我們需要確保為 64 bit，故我們的 hash function 採取的是 keccak256 取前 64 bits
 
 ## Definition
 ### 證據樹
