@@ -35,6 +35,7 @@ Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(�
 假設我們今天使用了一個函數，這個函數會將 Object 轉換成一個 unsigned integer，而它的大小在 0 ~ 2^32-1 之間，若我們想要將 data 分 3 群，我們則會透過這個函數將這 3 群資料的 hash 分散在 0 ~ 2^32-1 中的 3 個 slot 裡面
 
 ## Definition
+### 證據樹
 ### Merkle Tree builder
 在建立 Merkle Tree 時，需要先定義 Merkle Tree 的資料結構：
 
@@ -213,3 +214,5 @@ proof():
 ```
 proof()
 ```
+----
+### Data 存放 - Consistent Hashing ring
