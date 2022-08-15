@@ -246,7 +246,7 @@ function addDataNode( node, n, points ) {
 
 locate:
 ```
-function _locate( name ) {
+function locate( name ) {
     if (this._needKeyMap) this._buildKeyMap(this._weightDefault);
     if (typeof name !== 'string') name = "" + name
     if (!this._keys) this._buildKeys()
