@@ -225,12 +225,19 @@ proof()
 Class Consistent ring data structure:
 ```
 Class DataHashRing {
-
+    
+    objectNodes: null,         // original group node hash
     nodes: null,               // list of all nodes 
-    keyNodes: null,            // list of group nodes (分群 nodes)
     keyHashMap: null,          // key hash map {"0x1679..(64bits)": dataBuffer, "0x178u..": 1, ...}
     nodeCount: 0,              // all node count
-    
+    groupNumber: 0
+
+    // constructor
+    constructor(datalist , groupNumber) {
+        this.groupNumber = groupNumber;
+        buildHashRing()
+    }
+
     // pseudocode is down below
     addDataNode() function,    
     concatDataNodes() function,
@@ -244,7 +251,28 @@ Class DataHashRing {
 
 buildHashRing:
 ```
-function buildHashRing() {
+function buildHashRing(datalist) {
+    
+    const groupNumber = this.groupNumber;
+    // initialize nodeCount to 0
+    let nodeCount = 0;
+
+    // 將 2**64-1 分成 group number 等分
+    for i to groupNumber:
+        add this.keccakHash("group_"+i ) to objectNodes;
+        add this.keccakHash("group_"+i) to nodes;
+        // add element to KeyHashMap
+        KeyHashMap[this.keccakHash("group_"+i)] = "group_"+i;
+        // nodeCount contains object node and data node
+        this.nodeCount += 1;
+
+    // add element to hash ring
+    for element in datalist:
+        add this.keccakHash(element) to nodes;
+        // add element to KeyHashMap
+        KeyHashMap[this.keccakHash(element)] = element;
+        // nodeCount contains object node and data node
+        this.nodeCount += 1;       
 
 }
 ```
@@ -280,21 +308,20 @@ function concatDataNodes( targetArray, array ) {
 }
 ```
 
-locate:
+getElementHash:
 ```
-function locate( name ) {
-    if (this._needKeyMap) this._buildKeyMap(this._weightDefault);
-    if (typeof name !== 'string') name = "" + name
-    if (!this._keys) this._buildKeys()
-    var h = this._hash(name)
+function getElementHash( value ) {
 
-    // scaling up the hash distributes better for larger _range values
-    h = h << 5
+    elementHash = keccakHash(value);
+    find elementHash in which range of objectNodes;
 
-    // the mod counters the lsbyte too closely tracking the input suffix
-    h = h % this._range
+    for i in objectNodes range:
+        if(find elementHash in nodes) {
+            return elementHash;
+        }
+    // if no value
+    return -1;
 
-    return this._absearch(this._keys, h)
 }
 ```
 
@@ -311,20 +338,3 @@ function keccakHash(string | Buffer) {
 }
 ```
 
-```
-function buildKeys( ) {
-    
-    let nodeKeys;
-    let keys = new Array();
-    
-    for (let i = 0; i < this._nodeKeys.length; i++) {
-        nodeKeys = this._nodeKeys[i]
-        for (let j = 0; j < nodeKeys.length; j++) {
-            keys.push(nodeKeys[j])
-        }
-    }
-    // sort keys
-    keys.sort(function(a,b){ return stringToInteger(a) - stringToInteger(b) })
-    return this._keys = keys
-}
-```
