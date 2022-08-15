@@ -9,6 +9,10 @@ Merkle Tree 雜湊樹本身是一個樹狀的資料結構，且 Merkle Tree 是�
 ### 確保為 perfect binary tree
 為了方便計算，我們需要確保用戶輸入 leaf list (input data) 後，若 leaf 總數為奇數，我們將 node 補成 perfect binary tree ， 一開始初始化時，我們會計算樹所需要的 level n，而 n 的計算方式是以 (2^n - list len) for n = 0..10，直到計算出最小的正整數為止（ 2^10 = 1024 大約 = 1000 個交易量 )，而後我們會將 n levels 的所有 value 補成 0 ， 其節點的 hash 以 value = 0 存放之。 除此之外，我們需要將 leaf node 都確保在最後一層（level) 也就是算出來的 n level。
 
+### Data 資料結構
+- 證據樹
+- Consistent Hashing：資料以一致性雜湊的方式存放
+
 ### 驗證方式
 在 Merkle Tree 的驗證資料中，每個節點都會以其子節點的數值做 Hash 值，所以當有人篡改了其中一個節點的數值，就會連帶影響到上層所算出的 Hash 值。故我們可以使用此方式進行驗證，以確保最後所得的資料並沒有被竄改。
 
