@@ -34,9 +34,11 @@ Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(�
 ![](https://i.imgur.com/bJ35dPE.png)
 假設我們今天使用了一個函數，這個函數會將 Object 轉換成一個 unsigned integer，而它的大小在 0 ~ 2^32-1 之間，若我們想要將 data 分 3 群，我們則會透過這個函數將這 3 群資料的 hash 分散在 0 ~ 2^32-1 中的 3 個 slot 裡面，而 Consistent Hashing 就是「照著順時鐘方向走，遇到的第一個 Index 為 data 的 index」。假設我們從這個 Unsigned integer 的所在位置沿著順時鐘方向走，遇到的第一個 slot 的 Index 就是這個 Key 所映射的 Hash value，如圖中標示土黃色的部分：
 ![](https://i.imgur.com/1FJb38r.png)
+但是，假設我們使用移除一個 slot 節點的 index 呢？
+傳統的 Hashing 可能就無法如 Consistent hasing 一樣，確保 hasing 的一致性，反而可能會造成像是移除一個 hash 就必須重新處理映射關係的問題。
 
 不過就我們的情況來看，與上述原理說明不同的是，我們採用的 hash function 最後會產出 64 bits 的 hash，而非 32 bits。
-另外，因為 hash 出的值我們需要確保為 64 bit，故我們的 hash function 採取的是 keccak256 取前 64 bits
+另外，因為 hash 出的值我們需要確保為 64 bit，故我們的 hash function 採取的是 keccak256 取前 64 bits。
 
 ## Definition
 ### 證據樹
