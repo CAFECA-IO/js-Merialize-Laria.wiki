@@ -224,23 +224,40 @@ proof()
 ### Data 存放 - Consistent Hashing ring
 Class Consistent ring data structure:
 ```
-
+Class DataHashRing {
+nodes: null,               // list of node objects
+nodeKeys: null,            // list of control points for each node
+keyMap: null,              // control point to node map
+keys: null,                // array of sorted control points
+}
 ```
 addDataNode:
 ```
-function addDataNode( node, n, points ) {
-    var i, key
-    if (Array.isArray(points)) points = this._concat2(new Array(), points)
-    else if (this._uniform) { this._needKeyMap = true; this._keys = null; points = new Array(n || this._weightDefault) }
-    else points = this._makeControlPoints(n || this._weightDefault)
-    this._nodes.push(node)
-    this._nodeKeys.push(points)
-    n = points.length
+function addDataNode( node, n, DataElements: Array (not Empty array) ) {
+
+    points = this.concatDataNodes(new Array(), points) 
+    this.nodes.push(node)
+    this.nodeKeys.push(points)
+    n = points.length;
+
     if (points[0] !== undefined) for (i=0; i<n; i++) this._keyMap[points[i]] = node
-    this._keys = null
-    this.keyCount += n
-    this.nodeCount += 1
-    return this
+    
+    this.keys = null;
+    this.keyCount += n;
+    this.nodeCount += 1;
+    
+    return this;
+
+}
+```
+
+concatDataNodes:
+```
+function concatDataNodes( target, array ) {
+    for (let i = 0; i < array.length; i++) {
+        target.push(array[i]);
+    }
+    return target
 }
 ```
 
