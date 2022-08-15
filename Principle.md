@@ -7,7 +7,7 @@
 
 Merkle Tree 雜湊樹本身是一個樹狀的資料結構，且 Merkle Tree 是一個二元樹。其驗證資料存放方式是由最底層的子節點開始將文件進行 Hash 計算，然後由節點存放算出的 Hash 值，若這層的節點並非完整的偶數個節點，則會把最後的節點再複製一份以確保節點個數是偶數個。除此之外，因為 Merkle Tree 為二元樹狀結構，上層節點會是下層節點數的一半，每個節點會將下層的兩個子節點存放的 Hash 值一起做 Hash 計算後存放在節點，並依序由下層往上做，直到最後剩下第一層的 root 節點存放算出的 Hash 值，也就是總和整棵樹的節點算出的 Hash 值。
 ### 確保為 perfect binary tree
-為了方便計算，我們需要確保用戶輸入 leaf list (input data) 後，若 leaf 總數為奇數，我們將 node 補成 perfect binary tree ， 一開始初始化時，我們會計算樹所需要的 level n，而 n 的計算方式是以 (2^n - list len) for n = 0..10，直到計算出最小的正整數為止（ 2^10 = 1024 大約 = 1000 個交易量 )，而後我們會將 n levels 的所有 value 補成 0 ， 其節點的 hash 以 value = 0 存放之。 除此之外，我們需要將 leaf node 都確保在最後一層（level) 也就是算出來的 n level。
+為了方便計算，我們需要確保用戶輸入 leaf list (input data) 後，若 leaf 總數為奇數，我們將 node 補成 perfect binary tree ， 一開始初始化時，我們會計算樹所需要的 level n，而 n 的計算方式是以 (2^n - list len) for n = 0..10，直到計算出最小的正整數為止（ 2^20 = 1048576 大約 = 100萬個證據節點 )，而後我們會將 n levels 的所有 value 補成 0 ， 其節點的 hash 以 value = 0 存放之。 除此之外，我們需要將 leaf node 都確保在最後一層（level) 也就是算出來的 n level。
 
 ### Data 資料結構
 - 證據樹
