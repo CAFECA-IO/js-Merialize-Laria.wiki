@@ -7,7 +7,7 @@
 
 Merkle Tree 雜湊樹本身是一個樹狀的資料結構，且 Merkle Tree 是一個二元樹。其驗證資料存放方式是由最底層的子節點開始將文件進行 Hash 計算，然後由節點存放算出的 Hash 值，若這層的節點並非完整的偶數個節點，則會把最後的節點再複製一份以確保節點個數是偶數個。除此之外，因為 Merkle Tree 為二元樹狀結構，上層節點會是下層節點數的一半，每個節點會將下層的兩個子節點存放的 Hash 值一起做 Hash 計算後存放在節點，並依序由下層往上做，直到最後剩下第一層的 root 節點存放算出的 Hash 值，也就是總和整棵樹的節點算出的 Hash 值。
 ### 確保為 perfect binary tree
-為了方便計算，我們需要確保用戶輸入 leaf list (input data) 後，若 leaf 總數為奇數，我們將 node 補成 perfect binary tree ， 一開始初始化時，我們會計算 樹所需要的 level n，而 n 的計算方式是以 (2^n - list len) for n = 0..10，直到計算出最小的正整數為止（ 2^10 = 1024 大約 = 1000 個交易量 )，而後我們會將 n levels 的所有 value 補成 0 ， 其節點的 hash 以 value = 0 進行 keccak 256 計算後得的 044852b2a670ade5407e78fb2863c51de9fcb96542a07186fe3aeda6bb8a116d 儲存之。 除此之外，我們需要將 leaf node 都確保在最後一層（level) 也就是算出來的 n level。
+為了方便計算，我們需要確保用戶輸入 leaf list (input data) 後，若 leaf 總數為奇數，我們將 node 補成 perfect binary tree ， 一開始初始化時，我們會計算樹所需要的 level n，而 n 的計算方式是以 (2^n - list len) for n = 0..10，直到計算出最小的正整數為止（ 2^10 = 1024 大約 = 1000 個交易量 )，而後我們會將 n levels 的所有 value 補成 0 ， 其節點的 hash 以 value = 0 存放之。 除此之外，我們需要將 leaf node 都確保在最後一層（level) 也就是算出來的 n level。
 
 ### 驗證方式
 在 Merkle Tree 的驗證資料中，每個節點都會以其子節點的數值做 Hash 值，所以當有人篡改了其中一個節點的數值，就會連帶影響到上層所算出的 Hash 值。故我們可以使用此方式進行驗證，以確保最後所得的資料並沒有被竄改。
@@ -26,6 +26,7 @@ Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(�
 
 ![](https://i.imgur.com/bJ35dPE.png)
 假設我們今天使用了一個函數，這個函數會將 Object 轉換成一個 unsigned integer，而它的大小在 0 ~ 2^32-1 之間，若我們想要將 data 分 3 群，我們則會透過這個函數將這 3 群資料的 hash 分散在 0 ~ 2^32-1 中的 3 個 slot 裡面
+
 ## Definition
 ### Merkle Tree builder
 在建立 Merkle Tree 時，需要先定義 Merkle Tree 的資料結構：
