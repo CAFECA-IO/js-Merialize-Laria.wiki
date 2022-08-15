@@ -242,6 +242,13 @@ Class DataHashRing {
 }
 ```
 
+buildHashRing:
+```
+function buildHashRing() {
+
+}
+```
+
 addDataNode:
 ```
 function addDataNode( DataElements: Array (not Empty array) ) {
@@ -252,9 +259,9 @@ function addDataNode( DataElements: Array (not Empty array) ) {
     // transfer elements to hash and store in nodes
     for element in elements:
         add keccakHash(element) to nodes;
-        // add nodes hash map in HashMap
+        // add element to KeyHashMap
         KeyHashMap[keccakHash(element)] = element;
-        // All nodes contains object node and data node
+        // nodeCount contains object node and data node
         this.nodeCount += 1;
     
     return this;
