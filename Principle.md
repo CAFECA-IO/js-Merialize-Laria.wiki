@@ -14,7 +14,7 @@ Merkle Tree 雜湊樹本身是一個樹狀的資料結構，且 Merkle Tree 是�
     > 其存放方式如上述確保為 Merkle Tree 所言，需要為 perfect binary tree，而存放順序為層序遍歷（Breadth-first) 的儲存方式，並且以 Buffer 的形式儲存以免資料在 ouput 時直接顯示資料。
 
 - Consistent Hashing：資料以一致性雜湊的方式存放
-    > Data 以 Consistent Hashing 的方式儲存，其中作為 Hash 的 Object 以 list length 的 2 倍作定義
+    > Data 以 Consistent Hashing 的方式儲存，其中分群的群數為 list length 的 2 倍 (因為要以 2 倍區間也就是 95% 做為定義）
 
 ### 驗證方式
 在 Merkle Tree 的驗證資料中，每個節點都會以其子節點的數值做 Hash 值，所以當有人篡改了其中一個節點的數值，就會連帶影響到上層所算出的 Hash 值。故我們可以使用此方式進行驗證，以確保最後所得的資料並沒有被竄改。
