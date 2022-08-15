@@ -244,18 +244,18 @@ Class DataHashRing {
 
 addDataNode:
 ```
-function addDataNode( node, n, DataElements: Array (not Empty array) ) {
+function addDataNode( DataElements: Array (not Empty array) ) {
 
-    points = this.concatDataNodes(new Array(), points) 
-    this.nodes.push(node)
-    this.nodeKeys.push(points)
-    n = points.length;
+    // concatDataNodes 
+    elements = this.concatDataNodes(new Array(), DataElements);
 
-    if (points[0] !== undefined) for (i=0; i<n; i++) this._keyMap[points[i]] = node
-    
-    this.keys = null;
-    this.keyCount += n;
-    this.nodeCount += 1;
+    // transfer elements to hash and store in nodes
+    for element in elements:
+        add keccakHash(element) to nodes;
+        // add nodes hash map in HashMap
+        HashMap[keccakHash(element)] = element;
+        // All nodes contains object node and data node
+        this.nodeCount += 1;
     
     return this;
 
@@ -264,11 +264,12 @@ function addDataNode( node, n, DataElements: Array (not Empty array) ) {
 
 concatDataNodes:
 ```
-function concatDataNodes( target, array ) {
+function concatDataNodes( targetArray, array ) {
+    // add elements to targetArray and return
     for (let i = 0; i < array.length; i++) {
-        target.push(array[i]);
+        targetArray.push(array[i]);
     }
-    return target
+    return targetArray;
 }
 ```
 
