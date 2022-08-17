@@ -378,6 +378,7 @@ getObjectHash(): string[] {
 ### Sample
 
 input: 
+
 `new MerkleTree(3, [1,2,3,4] , keccak)`
  
 
