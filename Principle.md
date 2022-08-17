@@ -306,6 +306,9 @@ function getElementHash( value ) {
 
     for i in objectNodes range:
         if(find elementHash in nodes) {
+            // for collision
+            while(keyHashMap[elementHash]!=value):
+               elementHash = elementHash + 1;
             return elementHash;
         }
     // if no value
@@ -320,7 +323,10 @@ function getElementValue(elementHash) {
     // find elementHash
     for i in objectNodes range:
         if(find elementHash in nodes) {
-            return keyHashMap[elementHash];
+            // for collision
+            while(keyHashMap[elementHash]!=value):
+               elementHash = elementHash + 1;
+            return elementHash;
         }
     // if no value, return -1
     return -1;
