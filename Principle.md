@@ -95,6 +95,12 @@ class MerkleTree {
       // 使用廣度優先排序 並由最後一層做到第一層
       for loop to store dataHashes:
           use dataHashes to do hash and store hash in nodeStorage;
+          if level = last level: // i > ( 2**(n+1)-2 ) - 2**n )
+             // n level index
+             const dataHash = new DataHashRing(groupNumber, nodeElements).getObjectHash();
+             store dataHash to DataHashes
+          if (result - dataHash.length) > 0:
+             store 64bits 0 to DataHashes
       
    }
    
@@ -371,7 +377,10 @@ getObjectHash(): string[] {
 ```
 ### Sample
 input: 
-`[1,2,3,4]`
+`new MerkleTree(3, [1,2,3,4] , keccak)`
+ 
+MerkleTree 會呼叫 new DataHashRing(3, )
+
 
 
 
