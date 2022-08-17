@@ -105,6 +105,7 @@ hashMerkle(leftString, rightString):
 const Keccak = require('@cafeca/keccak');
 const keccak256 = new Keccak('keccak256'); 
 hashMerkle(leftString: string, rightString: string) {
+     
     return keccak256.update([BigInt(leftString),BigInt(rightString)]).digest('hex');
 }
 
@@ -221,14 +222,18 @@ Class DataHashRing {
 
 keccakHash(s):
 ```
-function keccakHash(string | Buffer) {
+function keccakHash(Buffer) {
     let result;
     // 取前 64 bits
-    if string:
-        result = string.slice(0,64);
-    if Buffer:
-        result = Buffer.slice(0,64);
-    return result;
+    result = Buffer.slice(0,64);
+    i = 0;
+    let nextHashValue = Int64(result);
+    while ( nodes contains ( nextHashValue ) ):
+        i = i + 1;
+        nextHashValue = nextHashValue + i;
+    // 直到沒有遇到 重複的 Hashvalue 為止
+    return nextHashValue;
+
 }
 ```
 
