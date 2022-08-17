@@ -43,6 +43,9 @@ Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(�
 ## Hash collision resolution
 然而，以上的編排方式仍有可能會出現 collision 的狀況，故我們需要針對 hash 進行 collision 的處理，此處我們採取比較方便且浪費較少記憶體空間的 Linear Probing 方式處理 hashing 可能會有碰撞的問題。
 
+## Data Hash 節點的排序方式：
+會依照 keccak 算出來的分群編號由最小的編號左至右分配在 Merkle Tree 的最後一層
+
 ## Definition
 ### 證據樹
 ### Merkle Tree builder
