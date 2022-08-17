@@ -57,7 +57,7 @@ Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(�
 
 2^14 node elements
 
-[ 50, 4, 0(null), 1, 0(null), 0, 0, ... ]
+[ CorrespondingHash(50), CorrespondingHash(4), 0000000000000000, CorrespondingHash(1), 0000000000000000, 0000000000000000, 0000000000000000, ... ]
 
 ## Definition
 ### 證據樹
