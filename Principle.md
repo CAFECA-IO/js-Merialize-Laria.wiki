@@ -109,7 +109,7 @@ class MerkleTree {
           use dataHashes to do hash and store hash in nodeStorage;
           if level = last level: // i > ( 2**(n+1)-2 ) - 2**n )
              // n level index
-             const dataHash = new DataHashRing(groupNumber, nodeElements).getObjectHash();
+             const dataHash = new DataHashRing(nodeElementsLen, nodeElements).getObjectHash();
              store dataHash to DataHashes
           if (result - dataHash.length) > 0:
              store 64bits 0 to DataHashes
@@ -137,18 +137,17 @@ hashMerkle(leftString: string, rightString: string) {
 insertNodes():
 // add leaf to 證據珠
 ```
-insertNodes(leafValue: Buffer []) {
+insertNodes(value: Buffer []) {
+    const addedNodes = addDataNode( value );
     // add values
-    add leafValue to nodeStorage
-    // totalLeavesCount = totalLeavesCount + leafValue.length
-    totalLeavesCount = totalLeavesCount + leafValue.length;
+    add addedNodes to nodeStorage (last level)
+    // totalLeavesCount = leaf count from upper levels + leafValue.length
+    totalLeavesCount = leaf count from upper levels + addedNodes (last level);
     // do caculation again
-    if (Buffer contains 0 value):
-        for loop to store hash to parents until no siblings:
-            store Hash(Buffer,siblings)
-            store Hash to parents
-    else:
-        re-build tree;
+    for loop to store hash to parents until no siblings:
+        store Hash(Buffer,siblings)
+        store Hash to parents
+
 }
 ```
 
@@ -301,7 +300,7 @@ function addDataNode( dataElements: Array (not Empty array) ) {
         KeyHashMap[keccakHash(element)] = element;
         // nodeCount contains object node and data node
         this.nodeCount += 1;
-    // sort nodes to node is in the correct space
+    // sort nodes to node is in the correct space (do binary search)
     sort nodes;
     return this;
 
@@ -391,11 +390,23 @@ getObjectHash(): string[] {
 
 input: 
 
-`new MerkleTree(3, [1,2,3,4] , keccak)`
+`new MerkleTree(3, [1,2,3] , keccak)`
  
+MerkleTree 會呼叫 new DataHashRing(3*4, [1,2,3]);
 
-MerkleTree 會呼叫 new DataHashRing(3, [1,2,3,4])
+DataHashRing 會進行 Data 的 Hash 計算 並且將其自動分為 12 群
 
+接著，會將所有的 data 群再 hash 一次，並且經過 binary search tree sort 完所有 hash 值後 ouput 成為 data hash
 
+DataHash output:
 
+[c89efdaa54c0f20c, ad7c5bef027816a8, 2a80e1ef1d7842f2, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+To int:
+
+[14456270761914069516, 12500967747770390184, 3062696163719791346, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+To binary search tree
+
+[14456270761914069516, 0, 12500967747770390184, 3062696163719791346, 0, 0, 0, 0, 0, 0, 0, 0, 0, .. 0] (all 2^14)
 
