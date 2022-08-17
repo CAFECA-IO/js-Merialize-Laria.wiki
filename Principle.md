@@ -370,4 +370,8 @@ getObjectHash(): string[] {
 }
 ```
 ### Sample
+input: 
+`[1,2,3,4]`
+
+
 
