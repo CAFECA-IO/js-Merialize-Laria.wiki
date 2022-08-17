@@ -45,7 +45,19 @@ Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(�
 然而，以上的編排方式仍有可能會出現 collision 的狀況，故我們需要針對 hash 進行 collision 的處理，此處我們採取比較方便且浪費較少記憶體空間的 Linear Probing 方式處理 hashing 可能會有碰撞的問題。
 
 ## Data Hash 節點的排序方式：
-會依照 keccak 算出來的分群編號由最小的編號左至右分配在 Merkle Tree 的最後一層
+會依照 keccak 算出來的分群編號由最小到大的編號排列
+
+但為了確保最後一層的 datahash 是方便 sort 的，我們採用 2**listLength - 1 (binary tree -> skewed tree) 最接近 2**n for n = 0,1,2,...,20 的 2**n 解為儲存 data 的 node 數 （也就是最後一層）而儲存方式採用 binary tree 的方式儲存
+
+也就是假設 hash hex string 換算成 number 為如下：
+
+[50,4,1,0,0,0,0,0,0,0,0,0] (3 nodes * 4)
+
+轉換成最後一層 tree node 的算式為：
+
+2**14 node elements
+
+[ 50, 4, 0(null), 1, 0(null), 0, 0, ... ]
 
 ## Definition
 ### 證據樹
