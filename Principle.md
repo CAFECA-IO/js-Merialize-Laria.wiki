@@ -376,9 +376,11 @@ getObjectHash(): string[] {
 }
 ```
 ### Sample
+
 input: 
 `new MerkleTree(3, [1,2,3,4] , keccak)`
  
+
 MerkleTree 會呼叫 new DataHashRing(3, [1,2,3,4])
 
 
