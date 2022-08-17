@@ -55,7 +55,7 @@ Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(�
 
 轉換成最後一層 tree node 的算式為：
 
-2**14 node elements
+2^14 node elements
 
 [ 50, 4, 0(null), 1, 0(null), 0, 0, ... ]
 
