@@ -394,7 +394,7 @@ input:
  
 MerkleTree 會呼叫 new DataHashRing(3*4, [1,2,3])
 
-DataHashRing 會進行 Data 的 Hash 計算 並且將其自動分為 12 群
+DataHashRing 會進行 Data 的 Hash 計算，並且將其自動分為 12 群
 
 接著，會將所有的 data 群再 hash 一次，並且經過 binary search tree sort 完所有 hash 值後 ouput 成為 data hash
 
