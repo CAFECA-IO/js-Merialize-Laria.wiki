@@ -263,18 +263,6 @@ function consistentHash(element) {
 
 }
 ```
-collisionChecker(): string
-```
-function collisionChecker(element) : string {
-    const groupNumber = nodeElements.length * 4;
-    let seed = element;
-    for (let n = 0; n < b; n++) {
-        seed = hashFunction(seed);  
-    }    
-    const result = seed mod a;
-    // 外部 check 有無碰撞
-}
-```
 
 ### Sample
 
