@@ -123,14 +123,14 @@ hashMerkle(leftString, rightString):
 const Keccak = require('@cafeca/keccak');
 const keccak256 = new Keccak('keccak256'); 
 hashMerkle(leftString: string, rightString: string) {
-const Hash = new keccak('keccak256').update(64 bit leftString hash || 64 bit rightString hash;
+const Hash = new keccak('keccak256').update(leftString hash ||rightString hash;
 
 while ( nodeStorage contains ( Hash ) ):
     i = i + 1;
     Hash = Hash + i;
 
 // 直到沒有遇到 重複的 Hashvalue 為止
-return Hash.splice(0, 64);
+return Hash;
 
 }
 
@@ -241,7 +241,7 @@ Class ConsistentHashing {
       function consistentHash(element) {...}
 }
 ```
-consistentHash(element): string {}
+consistentHash(element): string
 ```
 function consistentHash(element) {
     
