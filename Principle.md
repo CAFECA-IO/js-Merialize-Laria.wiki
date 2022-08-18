@@ -227,6 +227,9 @@ proofIndexNode(index){
 ```
 ----
 ### Data 存放 - Consistent Hashing ring
+
+# Consistent Hash ring is only for calculation, we don't need to store any elements in it
+ 
 Class Consistent ring data structure:
 ```
 Class DataHashRing {
