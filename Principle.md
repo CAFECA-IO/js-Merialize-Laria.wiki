@@ -132,8 +132,15 @@ hashMerkle(leftString, rightString):
 const Keccak = require('@cafeca/keccak');
 const keccak256 = new Keccak('keccak256'); 
 hashMerkle(leftString: string, rightString: string) {
-     
-    return keccak256.update([BigInt(leftString),BigInt(rightString)]).digest('hex');
+const Hash = new keccak('keccak256').update(64 bit leftString hash || 64 bit rightString hash;
+
+while ( nodeStorage contains ( Hash ) ):
+    i = i + 1;
+    Hash = Hash + i;
+
+// 直到沒有遇到 重複的 Hashvalue 為止
+return Hash.splice(0, 64);
+
 }
 
 ```
