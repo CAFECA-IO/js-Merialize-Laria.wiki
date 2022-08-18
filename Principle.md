@@ -91,12 +91,12 @@ class MerkleTree {
       set totalLeavesCounts = nodeElements.length;
       set level = 0;
       
-      // 遍歷 Elements 和放進 nodeStorage
-      for each nodeElements and set the nodeStorage;
-      
       calculate (2^n - nodeElements length   for n=0,1,2...,20) 最小正數 result  
-
+      
+      // 算出層數後 -> 將 0 先補進所有 nodes 裡
+      for each node and set the nodeStorage;
       // set levels = n;
+
       levels = n (from upper calculation);
       
       // set node's index in level
