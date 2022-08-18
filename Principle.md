@@ -237,7 +237,10 @@ Class ConsistentHashing {
       constructor( elementsList : Buffer []) { 
           this.nodeElements = elementsList;
       }
-
+      
+      function consistentHash(element) {
+          
+      }
 }
 ```
 ### Sample
