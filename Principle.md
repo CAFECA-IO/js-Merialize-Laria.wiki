@@ -238,11 +238,16 @@ Class ConsistentHashing {
           this.nodeElements = elementsList;
       }
       
-      function consistentHash(element) {
-          
-      }
+      function consistentHash(element) {...}
 }
 ```
+consistentHash(element): string {}
+```
+function consistentHash(element) {
+    
+}
+```
+
 ### Sample
 
 input: 
