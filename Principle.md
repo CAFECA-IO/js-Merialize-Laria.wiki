@@ -100,19 +100,27 @@ class MerkleTree {
       for each node and set the nodeStorage;
       
       // 遍歷 Merkle tree
-      const dataHashes = getObjectHash();
+      const dataHash = new DataHashRing(nodeElementsLen, nodeElements).getObjectHash();
       // 使用廣度優先排序 並由最後一層做到第一層
-      for loop to store dataHashes:
-          use dataHashes to do hash and store hash in nodeStorage;
-          if level = last level: // i > ( 2**(n+1)-2 ) - 2**n )
-             // n level index
-             const dataHash = new DataHashRing(nodeElementsLen, nodeElements).getObjectHash();
-             store dataHash to DataHashes
-          if (result - dataHash.length) > 0:
-             store 64bits 0 to DataHashes
-      
+      for loop from n level of nodes to 0 level of nodes:
+          for loop for loop index in n level
+              use dataHashes to do hash and store hash in nodeStorage;
+              if index of level = last level: // i > ( 2**(n+1)-2 ) - 2**n )
+                 // n level index
+                 store dataHash[index] to nodeStorage
+              else:
+                 const nodeHash = do Hash(left child's index, right child's index);
+                 store nodeHash to nodeStorage
    }
-   
+   loop each node of n-level-tree
+note over Merkle Tree:set 0 to nodeStorage;
+end
+
+note over Merkle Tree: # get Data block\nconst dataHashes = getObjectHash();\n      
+
+loop from n level of nodes to 0 level of nodes 
+loop index in n level
+note over Merkle Tree: if level = last level:\n    const dataHash = new DataHashRing(nodeElementsLen, nodeElements).getObjectHash();\n    store dataHash to nodeStorage
 }
 
 ```
