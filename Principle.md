@@ -113,15 +113,6 @@ class MerkleTree {
                  store nodeHash to nodeStorage
    }
    loop each node of n-level-tree
-note over Merkle Tree:set 0 to nodeStorage;
-end
-
-note over Merkle Tree: # get Data block\nconst dataHashes = getObjectHash();\n      
-
-loop from n level of nodes to 0 level of nodes 
-loop index in n level
-note over Merkle Tree: if level = last level:\n    const dataHash = new DataHashRing(nodeElementsLen, nodeElements).getObjectHash();\n    store dataHash to nodeStorage
-}
 
 ```
 ### Hash
@@ -186,15 +177,26 @@ getRoot(): string {
 }
 ```
 
-removeNodes(index: number): string 
+removeNodes(value: number): string 
 ```
-removeNodes(index: number): string {
-   use index to map hash value and find target nodes;
-   update dataValueBlock node to 0;
-   update node's value to keccak256('0');
-   level = node's level;
-   for loop util index = 0: 
-       hash with siblings and store to parent node;  
+// remove data
+removeNodes(value: number): string {
+   
+   find value in MerkleDataHashRing;
+   const oldHashRing = MerkleTreeDataHashRing.getObjectHash();
+   const removedStatus = MerkleTreeDataHashRing.removeData(value);
+   let dataBlock ;
+
+   if removedStatus == true:
+       const differectMap = compare oldHashRing with MerkleTreeDataHashRing.getObjectHash();
+       totalLeavesCount = leaf count from upper levels - removeNodes (last level);
+       // do caculation again
+       for loop to store hash to parents until no siblings:
+           store Hash( differectMap Hash Data,siblings )
+           store Hash to parents
+   else:
+       return -1;
+
 }
 ```
 
