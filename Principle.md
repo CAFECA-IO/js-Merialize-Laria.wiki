@@ -231,7 +231,9 @@ proofIndexNode(index){
 #### Consistent Hash ring is only for calculation, we don't need to store any elements in it (待修正）
 ```
 Class ConsistentHashing {
-      constructor() { }
+      constructor( elementsList : Buffer []) { 
+        
+      }
 }
 ```
 ### Sample
