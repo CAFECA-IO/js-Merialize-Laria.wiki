@@ -92,15 +92,12 @@ class MerkleTree {
       set level = 0;
       
       calculate (2^n - nodeElements length   for n=0,1,2...,20) 最小正數 result  
+
+      // set levels = n;
+      levels = n (from upper calculation);
       
       // 算出層數後 -> 將 0 先補進所有 nodes 裡
       for each node and set the nodeStorage;
-      // set levels = n;
-
-      levels = n (from upper calculation);
-      
-      // set node's index in level
-      set NodesInLevel;
       
       // 遍歷 Merkle tree
       const dataHashes = getObjectHash();
