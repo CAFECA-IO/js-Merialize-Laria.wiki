@@ -233,6 +233,7 @@ proofIndexNode(index){
 Class ConsistentHashing {
       
       nodeElements = Buffer [];
+      hashListMap = {"0" : "0sdnjksomn....", "1" : "wnsljndls...." , ...};
 
       constructor( elementsList : Buffer []) { 
           this.nodeElements = elementsList;
@@ -244,13 +245,22 @@ Class ConsistentHashing {
 consistentHash(element): string
 ```
 function consistentHash(element) {
+
     const groupNumber = nodeElements.length * 4;
     let seed = element;
-    for (let n = 0; n < b; n++) {
-        seed = hashFunction(seed);  
-    }    
-    const result = seed mod a;
-    // 外部 check 有無碰撞
+    let hashCount = 0;
+
+    while ( hashListMap [(seed mod groupNumber)] has value ) {
+        seed = hashFunction(seed); 
+        hashCount = hashCount + 1;
+    }
+
+    hashListMap[seed mod groupNumber] = seed;
+    const result = seed mod groupNumber;
+    
+    // return index
+    return result;
+
 }
 ```
 collisionChecker(): string
