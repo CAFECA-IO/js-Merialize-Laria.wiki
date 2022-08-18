@@ -394,6 +394,24 @@ function removeGroupNode( nodename (ex: group_1)) {
 
 }
 ```
+
+removeData:
+```
+function removeData( value ) {
+    
+    keccakHash(value);
+    if keyHashMap contains keccakHash:
+        while ( keyHashMap[keccakHash] ! == value):
+            i = i + 1;
+            keccakHash = keccakHash + i;
+        // 直到沒有遇到對的 keccakHash 為止
+        return keccakHash;
+    else:
+        return -1;
+
+}
+```
+
 getObjectHash(): string[] 
 ```
 getObjectHash(): string[] {
