@@ -233,13 +233,42 @@ proofIndexNode(index){
 Class ConsistentHashing {
       
       nodeElements = Buffer [];
-      hashListMap = {"0" : "0sdnjksomn....", "1" : "wnsljndls...." , ...};
+      // hashListMap = {"0" : "0sdnjksomn....", "1" : "wnsljndls...." , ...};
 
       constructor( elementsList : Buffer []) { 
           this.nodeElements = elementsList;
+          
       }
-      
+      function hashCalculator(elements) {...}
       function consistentHash(element) {...}
+}
+```
+hashCalculator(elements): number [] // groupNumber and element + ? 做 hash
+```
+hashCalculator(elements) : number [] {
+    
+    const groupNumber = elements.length * 4;
+    let indexMap;
+    let i = 0;
+    let count = 0;
+
+    while(i < groupNumber) {
+
+        if (keccak256(element) mod groupNumber not in indexMap):
+            if (count = 0) {
+                indexMap[keccak256(element) mod groupNumber] = keccak256(element);
+            } else {
+                // 換個數字做 hash
+                indexMap[keccak256(element + count.toString()) mod groupNumber] = keccak256(element);
+            }
+            i = i + 1;
+        else:
+            delete all element in indexMap
+            count = count + 1;
+            i = 0;
+ 
+    } 
+
 }
 ```
 consistentHash(element): string
