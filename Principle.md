@@ -16,6 +16,7 @@
       group       keccak 256 root hash       hash           
       size 26 byte(減去前 2bytes,後 4bytes)   config  
 ```
+
 ## Principle
 ![](https://i.imgur.com/kngYziw.png)
 圖一
@@ -23,6 +24,7 @@
 圖片來源 [BitcoinWiki](https://en.bitcoinwiki.org/wiki/Main_Page)
 
 Merkle Tree 雜湊樹本身是一個樹狀的資料結構，且 Merkle Tree 是一個二元樹。其驗證資料存放方式是由最底層的子節點開始將文件進行 Hash 計算，然後由節點存放算出的 Hash 值，若這層的節點並非完整的偶數個節點，則會把最後的節點再複製一份以確保節點個數是偶數個。除此之外，因為 Merkle Tree 為二元樹狀結構，上層節點會是下層節點數的一半，每個節點會將下層的兩個子節點存放的 Hash 值一起做 Hash 計算後存放在節點，並依序由下層往上做，直到最後剩下第一層的 root 節點存放算出的 Hash 值，也就是總和整棵樹的節點算出的 Hash 值。
+
 ### 確保為 perfect binary tree
 為了方便計算，我們需要確保用戶輸入 leaf list (input data) 後，若 leaf 總數為奇數，我們將 node 補成 perfect binary tree ， 一開始初始化時，我們會計算樹所需要的 level n，而 n 的計算方式是以 (2^n - listlen * 4) for n = 0..20，直到計算出最小的正整數為止（ 2^20 = 1048576 大約 = 100萬個證據節點 )，而後我們會將 n levels 的所有 value 補成 "32 bytes 的 0"。 除此之外，我們需要將 data node 的 Hash value 都確保在最後一層（level) 也就是算出來的 n level 的節點上。
 
@@ -49,7 +51,7 @@ Merkle Tree 雜湊樹本身是一個樹狀的資料結構，且 Merkle Tree 是�
 Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(例子： AWS Dynamo DB)等，大多被用來快速驗證資料節點是否存在。
 
 ## Hash collision resolution
-然而，以上的編排方式仍有可能會出現 collision 的狀況，故我們需要針對 hash 進行 collision 的處理，此處我們採取針對各個 element 統一使用多次 hash(element+i) 直到整體都沒有碰撞的方式來解決這個問題。 
+然而，以上的編排方式仍有可能會出現 collision 的狀況，故我們需要針對 hash 進行 collision 的處理，此處我們採取針對各個 element 統一使用多次 hash( element + i ) 直到整體都沒有碰撞的方式來解決這個問題。 
 
 ## Data Hash 節點的排序方式：
 
@@ -83,12 +85,12 @@ class MerkleTree {
   groupNumber: 0;
   
   // we can replace defaultHashFunction with any hash function we want to use for making hash value
-  constructor( groupNumber: number, nodeElements: buffer | string, hashFunction = defaultHashFunction) {
+  constructor( groupNumber: number, nodeElements: buffer | string, hashFunction = defaultHashFunction ) {
     
     // set levels, hashfunction, nodeStorage Map object, zero list and totalLeavesCounts
     levels = 0;
     hashLeftAndRight = hashFunction;
-    // Store node value
+    // nodeStorage bu value
     nodeStorage = [];
     totalLeavesCounts = 0;
     nodeElementsLen = nodeElementsLen * 4;
@@ -233,6 +235,7 @@ proofIndexNode(index){
         return true;
 }
 ```
+
 ----
 ### Data 群數 output - ConsistentHashing
 
@@ -285,9 +288,10 @@ hashCalculator(elements) : number [] {
 consistentHash(element): string
 ```
 function consistentHash(element) {
-
+ 
+    const result = (keccak256(element+hashConfig) mod this.groupNumber);
     // return index
-    return keccak256(element+hashConfig);
+    return result;
 
 }
 ```
