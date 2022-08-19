@@ -1,6 +1,9 @@
 # Overview
 ## Data Structure
+### 證據株
+Full evidence:
 
+Partial evidence:
 ## Principle
 ![](https://i.imgur.com/kngYziw.png)
 圖一
