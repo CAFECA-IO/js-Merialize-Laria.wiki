@@ -125,6 +125,7 @@ buildMerkleTree(groupNum, elements, hashConfig){
       
       // 算出層數後 -> 建立一個空 buffer
       nodeStorage = Buffer.alloc( 32 * ( 2**(n-1) - 1 ) );
+      
       // 並且把 buffer tree 由 預設值排好
       for loop from n level of nodes to 0 level of nodes:
           for loop index in n level:      
@@ -150,6 +151,7 @@ buildMerkleTree(groupNum, elements, hashConfig){
               else:
                   const nodeHash = do Hash(left child's index, right child's index);
                   store nodeHash to nodeStorage
+              
 }
 ```
 ### getDataBlockHash(groupNum, elements, hashConfig) : Buffer[]
@@ -267,13 +269,13 @@ removeNodes(value: number): boolean {
 ### getFullEvidence(): hexstring
 ```
 function getFullEvidence() {
- return nodeStorage;
+ return  groupNum + nodeStorage[0] + hashConfig + nodeStorage[1 to last one];
 }
 ```
 ### getPartialEvidence(): hexstring
 ```
 getPartialEvidence() {
-  return 32 bytes nodeStorage;
+  return 32 bytes (groupNum + nodeStorage[0] + hashConfig + nodeStorage[1 to last one]);
 }
 ```
 ### Prover
