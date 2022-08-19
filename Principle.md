@@ -31,6 +31,8 @@ Merkle Tree 雜湊樹本身是一個樹狀的資料結構，且 Merkle Tree 是�
 ### 0 value 的儲存
 0 value 以 32 bytes 的 0 儲存 （產出的 0 hexstring = keccak256 output 的大小）
 
+壓縮後會變成 RLP code 紀錄後面有多少個 0
+
 ### Data 資料結構
 - 證據樹
     > 其存放方式如上述確保為 Merkle Tree 所言，需要為 perfect binary tree，而存放順序為層序遍歷（Breadth-first) 的儲存方式，並且以 Buffer 的形式儲存以免資料在 ouput 時直接顯示資料。
