@@ -154,7 +154,7 @@ buildMerkleTree(groupNum, elements, hashConfig){
 ```
 ### getDataBlockHash(groupNum, elements, hashConfig) : Buffer[]
 ```
-function getDataBlockHash(groupNum, elements) : Buffer[] {
+getDataBlockHash(groupNum, elements) : Buffer[] {
     
     // string array to store data
     let dataBlockHash = [];
@@ -237,34 +237,44 @@ getRoot(): string {
 }
 ```
 
-// ++ Todo
 removeNodes(value: number): string 
 ```
 // remove data
-removeNodes(value: number): string {
+removeNodes(value: number): boolean {
    
-   find value in MerkleDataHashRing;
-   const oldHashRing = MerkleTreeDataHashRing.getObjectHash();
-   const removedStatus = MerkleTreeDataHashRing.removeData(value);
-   let dataBlock ;
+    if (nodeElements contains value) {
+        // get original element and add sort 
+        nodeElements remove value
+        this.consistentHashRing = new ConsistentHashing(this.groupNum, nodeElements);
+    
+        // rebuild nodeStorage
+        groupNum = this.consistentHashRing.getGroupNumberAndConfig()[0];
+        hashConfig = this.consistentHashRing.getGroupNumberAndConfig()[1];
+    
+        // rebuild merkle tree
+        buildMerkleTree(groupNum, nodeElements, hashConfig);
 
-   if removedStatus == true:
-       const differectMap = compare oldHashRing with MerkleTreeDataHashRing.getObjectHash();
-       totalLeavesCount = leaf count from upper levels - removeNodes (last level);
-       // do caculation again
-       for loop to store hash to parents until no siblings:
-           store Hash( differectMap Hash Data,siblings )
-           store Hash to parents
-   else:
-       return -1;
+        // store nodeStorage size to totalLeavesCount 
+        totalLeavesCount = count nodeStorage nodes ;
 
+        return true;
+
+    } else {
+        return false;
+    }
 }
 ```
 ### getFullEvidence(): hexstring
 ```
+function getFullEvidence() {
+ return nodeStorage;
+}
 ```
 ### getPartialEvidence(): hexstring
 ```
+getPartialEvidence() {
+  return 32 bytes nodeStorage;
+}
 ```
 ### Prover
 // 檢測 tree 是否有被竄改
