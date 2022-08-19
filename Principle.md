@@ -103,9 +103,19 @@ class MerkleTree {
       // set totalLeavesCounts, level
       set totalLeavesCounts = nodeElements.length;
       set level = 0;
-      this.consistentHashRing = new consistentHashing(nodeElements);
-      this.groupNum = this.consistentHashRing.getGroupNumberAndConfig()[0];
-      this.hashConfig = this.consistentHashRing.getGroupNumberAndConfig()[1];
+      consistentHashRing = new consistentHashing(nodeElements);
+      groupNum = this.consistentHashRing.getGroupNumberAndConfig()[0];
+      hashConfig = this.consistentHashRing.getGroupNumberAndConfig()[1];
+      // call build tree function
+      buildMerkleTree(groupNum, elements, hashConfig);
+
+                  
+   }
+
+```
+### buildMerkleTree(groupNum, elements, hashConfig)
+```
+buildMerkleTree(groupNum, elements, hashConfig){
 
       // 計算 level 有多少層
       calculate (2^n - groupNum  for n = 0,1,2...,20) 最小正數 result  
@@ -122,7 +132,7 @@ class MerkleTree {
               store nodeHash in nodeStorage;
 
       // 遍歷 Merkle tree
-      const dataHashes = this.getDataBlockHash(groupNum, elements);
+      const dataHashes = getDataBlockHash(groupNum, elements, hashConfig);
 
       // 使用廣度優先排序 並由最後一層做到第一層
       for loop from n level of nodes to 0 level of nodes:
@@ -140,12 +150,9 @@ class MerkleTree {
               else:
                   const nodeHash = do Hash(left child's index, right child's index);
                   store nodeHash to nodeStorage
-                  
-   }
-   loop each node of n-level-tree
-
+}
 ```
-### getDataBlockHash(groupNum, elements) : Buffer[]
+### getDataBlockHash(groupNum, elements, hashConfig) : Buffer[]
 ```
 function getDataBlockHash(groupNum, elements) : Buffer[] {
     
@@ -154,7 +161,7 @@ function getDataBlockHash(groupNum, elements) : Buffer[] {
 
     for loop ele in elements:
         // 填寫 DataHash in dataBlockHash 中
-        dataBlockHash[this.consistentHashRing.consistentHash(ele)] = keccak256(ele + this.hashConfig);
+        dataBlockHash[this.consistentHashRing.consistentHash(ele)] = keccak256(ele + hashConfig);
     
     // 填補 RLP code to zeroRLPBuffer
     let zeroRLPBuffer = Buffer.alloc(groupNum - elements.length);
@@ -183,38 +190,42 @@ hashMerkle(leftString: string, rightString: string) {
 }
 
 ```
-//++Todo
+
 ### Merkle Tree related function
 
 insertNodes():
 // add leaf to 證據珠
 ```
 insertNodes(value: Buffer []) {
-    const addedNodes = addDataNode( value );
-    // add values
-    add addedNodes to nodeStorage (last level)
-    // totalLeavesCount = leaf count from upper levels + leafValue.length
-    totalLeavesCount = leaf count from upper levels + addedNodes (last level);
-    // do caculation again
-    for loop to store hash to parents until no siblings:
-        store Hash(Buffer,siblings)
-        store Hash to parents
+    // get original element and add sort 
+    nodeElements add value
+    this.consistentHashRing = new ConsistentHashing(this.groupNum, nodeElements);
+    
+    // rebuild nodeStorage
+    groupNum = this.consistentHashRing.getGroupNumberAndConfig()[0];
+    hashConfig = this.consistentHashRing.getGroupNumberAndConfig()[1];
+    
+    // rebuild merkle tree
+    buildMerkleTree(groupNum, nodeElements, hashConfig);
+
+    // store nodeStorage size to totalLeavesCount 
+    totalLeavesCount = count nodeStorage nodes 
 
 }
 ```
 
 getIndex(targetHashValue):
 ```
-getIndex(targetHashValue) {
-  find targetValue in NodeStorage
+getIndex(targetHashValue): string {
+  find targetValue in nodeStorage
   return targetValue index;
 }
 ```
 
-indexToValue(index):
+getNodeHash(index):
 ```
-indexToKey(index): string {
-  return NodeStorage[index];
+getNodeHash(index): string {
+  return nodeStorage[index];
 }
 ```
 
@@ -226,6 +237,7 @@ getRoot(): string {
 }
 ```
 
+// ++ Todo
 removeNodes(value: number): string 
 ```
 // remove data
