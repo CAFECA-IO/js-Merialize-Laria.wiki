@@ -14,7 +14,7 @@
        0F 34567............................. FFFF 
       |--|--------------....----------------|----|
       group       keccak 256 root hash       hash           
-      size  6 byte(減去前 2bytes,後 4bytes)   config  
+      size 26 byte(減去前 2bytes,後 4bytes)   config  
 ```
 ## Principle
 ![](https://i.imgur.com/kngYziw.png)
