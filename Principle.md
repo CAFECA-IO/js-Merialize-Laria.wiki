@@ -234,9 +234,8 @@ proofIndexNode(index){
 }
 ```
 ----
-### Data 存放 - Consistent Hashing ring
+### Data 群數 output - ConsistentHashing
 
-#### Consistent Hash ring is only for calculation, we don't need to store any elements in it (待修正）
 ```
 Class ConsistentHashing {
       
