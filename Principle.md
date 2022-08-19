@@ -240,12 +240,13 @@ proofIndexNode(index){
 ```
 Class ConsistentHashing {
       
-      nodeElements = Buffer [];
-      // hashListMap = {"0" : "0sdnjksomn....", "1" : "wnsljndls...." , ...};
+      nodeElements : Buffer [];
+      groupNumber : number;
+      hashConfig : number;
 
       constructor( elementsList : Buffer []) { 
           this.nodeElements = elementsList;
-          
+          this.hashCalculator(elements);
       }
       function hashCalculator(elements) {...}
       function consistentHash(element) {...}
@@ -276,6 +277,9 @@ hashCalculator(elements) : number [] {
             i = 0;
  
     } 
+    
+    this.hashConfig = count;
+    this.groupNumber = groupNumber;
 
 }
 ```
@@ -283,20 +287,8 @@ consistentHash(element): string
 ```
 function consistentHash(element) {
 
-    const groupNumber = nodeElements.length * 4;
-    let seed = element;
-    let hashCount = 0;
-
-    while ( hashListMap [(seed mod groupNumber)] has value ) {
-        seed = hashFunction(seed); 
-        hashCount = hashCount + 1;
-    }
-
-    hashListMap[seed mod groupNumber] = seed;
-    const result = seed mod groupNumber;
-    
     // return index
-    return result;
+    return keccak256(element+hashConfig);
 
 }
 ```
