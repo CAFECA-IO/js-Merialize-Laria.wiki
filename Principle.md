@@ -209,7 +209,12 @@ removeNodes(value: number): string {
 
 }
 ```
-
+### getFullEvidence(): hexstring
+```
+```
+### getPartialEvidence(): hexstring
+```
+```
 ### Prover
 // 檢測 tree 是否有被竄改
 proof(root_hash):
