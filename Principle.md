@@ -55,26 +55,26 @@ Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(�
 但是，假設我們使用移除一個 slot 節點的 index 呢？
 傳統的 Hashing 可能就無法如 Consistent hasing 一樣，確保 hasing 的一致性，反而可能會造成像是移除一個 hash 就必須重新處理映射關係的問題。
 
-不過就我們的情況來看，與上述原理說明不同的是，我們採用的 hash function 最後會產出 64 bits 的 hash，而非 32 bits。
-另外，因為 hash 出的值我們需要確保為 64 bit，而我們的 hash function 採取的是 keccak256 取前 64 bits。
+不過就我們的情況來看，與上述原理說明不同的是，我們採用的 hash function - keccak256 最後會產出 32 bytes，故下一章節的 pseudocode 會使用 32 bytes 的 hash 來進行分群。
 
 ## Hash collision resolution
-然而，以上的編排方式仍有可能會出現 collision 的狀況，故我們需要針對 hash 進行 collision 的處理，此處我們採取比較方便且浪費較少記憶體空間的 Linear Probing 方式處理 hashing 可能會有碰撞的問題，最後會將 collision 最終次數 keccak＋i 儲存在 HashMap 中。
+然而，以上的編排方式仍有可能會出現 collision 的狀況，故我們需要針對 hash 進行 collision 的處理，此處我們採取針對各個 element 統一使用多次 hash(element+i) 直到整體都沒有碰撞的方式來解決這個問題。 
 
 ## Data Hash 節點的排序方式：
+
 會依照 keccak 算出來的分群編號由最小到大的編號排列
 
-但為了確保最後一層的 datahash 是方便 sort 的，我們採用 element length 最接近 2^n for n = 0,1,2,...,20 的 2^n 解為儲存 data 的 node 數 （也就是最後一層）而儲存方式採用 binary tree 的方式儲存
+我們採用 element length 最接近 2^n for n = 0,1,2,...,20 的 2^n 解為儲存 data 的節點數 （也就是最後一層的節點數）而儲存方式採用 binary tree 的方式儲存
 
 也就是假設 hash hex string 換算成 number 為如下：
 
-[50,4,1,0,0,0,0,0,0,0,0,0] (3 nodes * 4)
+[keccak256(group1),keccak256(group2),keccak256(group3),0,0,0,0,0,0,0,0,0] (3 nodes * 4)
 
 轉換成最後一層 tree node 的算式為：
 
 2^4 node elements
 
-[ CorrespondingHash(50), CorrespondingHash(4), 0000000000000000, CorrespondingHash(1), 0000000000000000, 0000000000000000, 0000000000000000, ... ]
+[keccak256(group1),keccak256(group2),keccak256(group3),0,0,0,0,0,0,0,0,0,0,0,0,0]
 
 ## Definition
 ### 證據樹
