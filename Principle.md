@@ -51,7 +51,7 @@ Merkle Tree 雜湊樹本身是一個樹狀的資料結構，且 Merkle Tree 是�
 Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(例子： AWS Dynamo DB)等，大多被用來快速驗證資料節點是否存在。
 
 ## Hash collision resolution
-然而，以上的編排方式仍有可能會出現 collision 的狀況，故我們需要針對 hash 進行 collision 的處理，此處我們採取針對各個 element 統一使用多次 hash( element + i ) 直到整體都沒有碰撞的方式來解決這個問題。 
+然而，以上的編排方式仍有可能會出現 collision 的狀況，故我們需要針對 hash 進行 collision 的處理，此處我們採取針對各個 element 統一使用多次 hash ( element + i ) 直到整體都沒有碰撞的方式來解決這個問題。 
 
 ## Data Hash 節點的排序方式：
 
@@ -84,8 +84,9 @@ class MerkleTree {
   nodeStorage: Buffer []; // index and value
   totalLeavesCounts: number;
   groupNumber: 0;
+  consistentHashRing: consistentHashing;
   
-  // we can replace defaultHashFunction with any hash function we want to use for making hash value
+  // constructor function
   constructor( groupNumber: number, nodeElements: buffer | string, hashFunction = defaultHashFunction ) {
     
     // set levels, hashfunction, nodeStorage Map object, zero list and totalLeavesCounts
@@ -94,15 +95,20 @@ class MerkleTree {
     // nodeStorage bu value
     nodeStorage = [];
     totalLeavesCounts = 0;
-    nodeElementsLen = nodeElementsLen * 4;
+    groupNum = 0;
+    hashConfig = 0;
     
     if (nodeElements.length > 0):
       
       // set totalLeavesCounts, level
       set totalLeavesCounts = nodeElements.length;
       set level = 0;
-      
-      calculate (2^n - nodeElements length   for n=0,1,2...,20) 最小正數 result  
+      this.consistentHashRing = new consistentHashing(nodeElements);
+      this.groupNum = this.consistentHashRing.getGroupNumberAndConfig()[0];
+      this.hashConfig = this.consistentHashRing.getGroupNumberAndConfig()[1];
+
+      // 計算 level 有多少層
+      calculate (2^n - groupNum  for n = 0,1,2...,20) 最小正數 result  
 
       // set levels = n;
       levels = n (from upper calculation);
@@ -111,7 +117,8 @@ class MerkleTree {
       for each node and set the nodeStorage;
       
       // 遍歷 Merkle tree
-      const dataHash = new DataHashRing(nodeElementsLen, nodeElements).getObjectHash();
+      const dataHash = ;
+
       // 使用廣度優先排序 並由最後一層做到第一層
       for loop from n level of nodes to 0 level of nodes:
           for loop for loop index in n level
@@ -125,6 +132,17 @@ class MerkleTree {
    }
    loop each node of n-level-tree
 
+```
+### getDataBlockHash(groupNum, elements) : string[]
+```
+function getDataBlockHash(groupNum, elements) : string[] {
+    const dataBlockHash = Buffer.alloc(tree_data_space);
+    for loop ele in elements:
+        for element_space * ( 3 * 2**(n+1) - 2 ) + 1 to 
+        dataBlockHash[element_space * (3 * 2**(n+1) - 2 ) + element_space * consistentHash()] = keccak256(ele + this.hashConfig);
+          
+    
+}
 ```
 ### Hash
 在 Merkle Tree 的定義中，我們會使用到 Hash，而此處使用到的 Hash 我們採用先前開發的 js-Keccak-Laria 中的 keccak 256 hash function
@@ -301,7 +319,12 @@ function consistentHash(element) {
 
 }
 ```
-
+getGroupNumberAndConfig(): number[]
+```
+getGroupNumberAndConfig(): number[] {
+    return [this.groupNumber , hashConfig];
+}
+```
 ### Sample
 
 input: 
