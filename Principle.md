@@ -347,7 +347,7 @@ ad7c5bef027816a8 -                      |                      |
 .
 2^4 last level nodes
 ```
-
+------
 ## 原理補充：
 ### Data 存放的 Algorithm : Consistent Hashing 原理介紹
 在介紹 Consistent Hashing 以前，先介紹一下在雜湊函數中很常見的雜湊函數 - 除法雜湊法 mod，令 key 為 k，假設雜湊表有 m 個槽，我們通過取 m 的餘數，將 k 映射到雜湊的其中一個槽中，也就是 Hash(k) = k mod m 
