@@ -3,19 +3,19 @@
 ### 證據株
 - Full evidence:
 一長串的 string，資料結構如下
-ˋˋˋ
+```
        0F 1234567..........................F FFFF 12345.....................F
       |--|--------------....----------------|----|-----------...-------------| 
       group       keccak 256 root hash       hash           leafs
       size              32 byte              config   32 * (2^(n+1)-2) bytes
-ˋˋˋ
+```
 - Partial evidence:
-ˋˋˋ
+```
        0F 34567............................. FFFF 
       |--|--------------....----------------|----|
       group       keccak 256 root hash       hash           
       size  6 byte(減去前 2bytes,後 4bytes)   config  
-ˋˋˋ
+```
 ## Principle
 ![](https://i.imgur.com/kngYziw.png)
 圖一
