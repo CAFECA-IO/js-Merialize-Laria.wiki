@@ -4,10 +4,10 @@
 - Full evidence:
 一長串的 string，資料結構如下
 ```
-       0F 1234567..........................F FFFF 12345.....................F
-      |--|--------------....----------------|----|-----------...-------------| 
+       0F 1234567..........................F FFFF 12345................................................F
+      |--|--------------....----------------|----|-----------...----------------------------------------| 
       group       keccak 256 root hash       hash           leafs
-      size              32 byte              config   32 * (2^(n+1)-2) bytes
+      size              32 byte              config   (32 * (2^(n+1)-2) - RLP code remaining bytes) bytes
 ```
 - Partial evidence:
 ```
@@ -92,8 +92,6 @@ class MerkleTree {
     // set levels, hashfunction, nodeStorage Map object, zero list and totalLeavesCounts
     levels = 0;
     hashLeftAndRight = hashFunction;
-    // nodeStorage bu value
-    nodeStorage = [];
     totalLeavesCounts = 0;
     groupNum = 0;
     hashConfig = 0;
@@ -113,34 +111,58 @@ class MerkleTree {
       // set levels = n;
       levels = n (from upper calculation);
       
-      // 算出層數後 -> 將 0 先補進所有 nodes 裡
-      for each node and set the nodeStorage;
-      
+      // 算出層數後 -> 建立一個空 buffer
+      nodeStorage = Buffer.alloc( 32 * ( 2**(n-1) - 1 ) );
+      // 並且把 buffer tree 由 預設值排好
+      for loop from n level of nodes to 0 level of nodes:
+          for loop index in n level:      
+              const nodeHash = do Hash(left child's index, right child's index);
+              store nodeHash in nodeStorage;
+
       // 遍歷 Merkle tree
-      const dataHash = ;
+      const dataHashes = this.getDataBlockHash(groupNum, elements);
 
       // 使用廣度優先排序 並由最後一層做到第一層
       for loop from n level of nodes to 0 level of nodes:
-          for loop for loop index in n level
-              use dataHashes to do hash and store hash in nodeStorage;
-              if index of level = last level: // i > ( 2**(n+1)-2 ) - 2**n )
+          for loop for loop index in n level:
+              use dataHashes and store hash in nodeStorage;
+              if (index > 32 * ((3 * 2**n) - 2) &&  index < 32 * ((3 * 2**n) - 2) * this.groupNum):
+                 // i > 32 * ( 2**(n+1)-2 ) - 2**n )
                  // n level index
-                 store dataHash[index] to nodeStorage
+                 if(dataHash[index]!= RLP code):
+                     store dataHash[index] to nodeStorage;
+                 else:
+                     store RLP code
+              else if (index > 32 * ((3 * 2**n) - 2) * this.groupNum):
+                  store RLP code 
               else:
-                 const nodeHash = do Hash(left child's index, right child's index);
-                 store nodeHash to nodeStorage
+                  const nodeHash = do Hash(left child's index, right child's index);
+                  store nodeHash to nodeStorage
+                  
    }
    loop each node of n-level-tree
 
 ```
-### getDataBlockHash(groupNum, elements) : string[]
+### getDataBlockHash(groupNum, elements) : Buffer[]
 ```
-function getDataBlockHash(groupNum, elements) : string[] {
-    const dataBlockHash = Buffer.alloc(tree_data_space);
+function getDataBlockHash(groupNum, elements) : Buffer[] {
+    
+    // string array to store data
+    let dataBlockHash = [];
+
     for loop ele in elements:
-        for element_space * ( 3 * 2**(n+1) - 2 ) + 1 to 
-        dataBlockHash[element_space * (3 * 2**(n+1) - 2 ) + element_space * consistentHash()] = keccak256(ele + this.hashConfig);
-          
+        // 填寫 DataHash in dataBlockHash 中
+        dataBlockHash[this.consistentHashRing.consistentHash(ele)] = keccak256(ele + this.hashConfig);
+    
+    // 填補 RLP code to zeroRLPBuffer
+    let zeroRLPBuffer = Buffer.alloc(groupNum - elements.length);
+    fill zeroRLPBuffer with RLP code
+    
+    // get finalbuffer data
+    const DataBuffer = Buffer concat (Buffer.from(dataBlockHash), zeroRLPBuffer);
+    
+    // output final data buffer
+    return DataBuffer;
     
 }
 ```
@@ -152,18 +174,14 @@ hashMerkle(leftString, rightString):
 const Keccak = require('@cafeca/keccak');
 const keccak256 = new Keccak('keccak256'); 
 hashMerkle(leftString: string, rightString: string) {
-const Hash = new keccak('keccak256').update(leftString hash ||rightString hash;
 
-while ( nodeStorage contains ( Hash ) ):
-    i = i + 1;
-    Hash = Hash + i;
-
-// 直到沒有遇到 重複的 Hashvalue 為止
-return Hash;
+    const Hash = new keccak('keccak256').update(leftString hash ||rightString hash);
+    return Hash;
 
 }
 
 ```
+//++Todo
 ### Merkle Tree related function
 
 insertNodes():
