@@ -24,14 +24,16 @@
 
 Merkle Tree 雜湊樹本身是一個樹狀的資料結構，且 Merkle Tree 是一個二元樹。其驗證資料存放方式是由最底層的子節點開始將文件進行 Hash 計算，然後由節點存放算出的 Hash 值，若這層的節點並非完整的偶數個節點，則會把最後的節點再複製一份以確保節點個數是偶數個。除此之外，因為 Merkle Tree 為二元樹狀結構，上層節點會是下層節點數的一半，每個節點會將下層的兩個子節點存放的 Hash 值一起做 Hash 計算後存放在節點，並依序由下層往上做，直到最後剩下第一層的 root 節點存放算出的 Hash 值，也就是總和整棵樹的節點算出的 Hash 值。
 ### 確保為 perfect binary tree
-為了方便計算，我們需要確保用戶輸入 leaf list (input data) 後，若 leaf 總數為奇數，我們將 node 補成 perfect binary tree ， 一開始初始化時，我們會計算樹所需要的 level n，而 n 的計算方式是以 (2^n - 2^listlen) for n = 0..20，直到計算出最小的正整數為止（ 2^20 = 1048576 大約 = 100萬個證據節點 )，而後我們會將 n levels 的所有 value 補成 **64 bits 的 0 **， 其節點的 hash 以 value = 0 存放之。 除此之外，我們需要將 leaf node 都確保在最後一層（level) 也就是算出來的 n level。
+為了方便計算，我們需要確保用戶輸入 leaf list (input data) 後，若 leaf 總數為奇數，我們將 node 補成 perfect binary tree ， 一開始初始化時，我們會計算樹所需要的 level n，而 n 的計算方式是以 (2^n - listlen * 4) for n = 0..20，直到計算出最小的正整數為止（ 2^20 = 1048576 大約 = 100萬個證據節點 )，而後我們會將 n levels 的所有 value 補成 "32 bytes 的 0"。 除此之外，我們需要將 data node 的 Hash value 都確保在最後一層（level) 也就是算出來的 n level 的節點上。
+
 ### 0 value 的儲存
-0 value 以 64 bits 的 0 儲存
+0 value 以 32 bytes 的 0 儲存 （產出的 0 hexstring = keccak256 output 的大小）
+
 ### Data 資料結構
 - 證據樹
     > 其存放方式如上述確保為 Merkle Tree 所言，需要為 perfect binary tree，而存放順序為層序遍歷（Breadth-first) 的儲存方式，並且以 Buffer 的形式儲存以免資料在 ouput 時直接顯示資料。
 
-- Consistent Hashing：資料以一致性雜湊的方式存放
+- Consistent Hashing：資料以一致性雜湊的方式
     > Data 以 Consistent Hashing 的方式儲存，其中分群的群數為 list length 的 4 倍 (因為要以 2*2 倍區間也就是 95% 做為定義）
 
 ### 驗證方式
@@ -45,17 +47,6 @@ Merkle Tree 雜湊樹本身是一個樹狀的資料結構，且 Merkle Tree 是�
 
 ### 應用場域
 Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(例子： AWS Dynamo DB)等，大多被用來快速驗證資料節點是否存在。
-### Data 存放的 Algorithm : Consistent Hashing 原理介紹
-在介紹 Consistent Hashing 以前，先介紹一下在雜湊函數中很常見的雜湊函數 - 除法雜湊法 mod，令 key 為 k，假設雜湊表有 m 個槽，我們通過取 m 的餘數，將 k 映射到雜湊的其中一個槽中，也就是 Hash(k) = k mod m 
-然而，在傳統的 Hash 中，假設假設我們總共有 7 個 slot (槽），也就是 m = 7，今天增加了一個 slot，也就是 m 改為 8，則每個 key 只會有 1/8 的機率被分配到原本的 slot。假設今天我們減少了一個 slot，也就是 m = 7，則每個 key 只會有 1/7 的機率被分配到原本的 slot。這表示大部份的資料在 slot 數量改變之後都會被分送到不同的 slot。然而如果使用 Consistent Hashing 的方法，增加一個 slot，則每個 key 只有 1/8 的機率會改變映射關係；減少一個節點，則每個 key 只有 1/7 的機率會改變映射關係。
-
-![](https://i.imgur.com/bJ35dPE.png)
-假設我們今天使用了一個函數，這個函數會將 Object 轉換成一個 unsigned integer，而它的大小在 0 ~ 2^32-1 之間，若我們想要將 data 分 3 群，我們則會透過這個函數將這 3 群資料的 hash 分散在 0 ~ 2^32-1 中的 3 個 slot 裡面，而 Consistent Hashing 就是「照著順時鐘方向走，遇到的第一個 Index 為 data 的 index」。假設我們從這個 Unsigned integer 的所在位置沿著順時鐘方向走，遇到的第一個 slot 的 Index 就是這個 Key 所映射的 Hash value，如圖中標示土黃色的部分：
-![](https://i.imgur.com/1FJb38r.png)
-但是，假設我們使用移除一個 slot 節點的 index 呢？
-傳統的 Hashing 可能就無法如 Consistent hasing 一樣，確保 hasing 的一致性，反而可能會造成像是移除一個 hash 就必須重新處理映射關係的問題。
-
-不過就我們的情況來看，與上述原理說明不同的是，我們採用的 hash function - keccak256 最後會產出 32 bytes，故下一章節的 pseudocode 會使用 32 bytes 的 hash 來進行分群。
 
 ## Hash collision resolution
 然而，以上的編排方式仍有可能會出現 collision 的狀況，故我們需要針對 hash 進行 collision 的處理，此處我們採取針對各個 element 統一使用多次 hash(element+i) 直到整體都沒有碰撞的方式來解決這個問題。 
@@ -356,3 +347,16 @@ ad7c5bef027816a8 -                      |                      |
 .
 2^4 last level nodes
 ```
+
+## 原理補充：
+### Data 存放的 Algorithm : Consistent Hashing 原理介紹
+在介紹 Consistent Hashing 以前，先介紹一下在雜湊函數中很常見的雜湊函數 - 除法雜湊法 mod，令 key 為 k，假設雜湊表有 m 個槽，我們通過取 m 的餘數，將 k 映射到雜湊的其中一個槽中，也就是 Hash(k) = k mod m 
+然而，在傳統的 Hash 中，假設假設我們總共有 7 個 slot (槽），也就是 m = 7，今天增加了一個 slot，也就是 m 改為 8，則每個 key 只會有 1/8 的機率被分配到原本的 slot。假設今天我們減少了一個 slot，也就是 m = 7，則每個 key 只會有 1/7 的機率被分配到原本的 slot。這表示大部份的資料在 slot 數量改變之後都會被分送到不同的 slot。然而如果使用 Consistent Hashing 的方法，增加一個 slot，則每個 key 只有 1/8 的機率會改變映射關係；減少一個節點，則每個 key 只有 1/7 的機率會改變映射關係。
+
+![](https://i.imgur.com/bJ35dPE.png)
+假設我們今天使用了一個函數，這個函數會將 Object 轉換成一個 unsigned integer，而它的大小在 0 ~ 2^32-1 之間，若我們想要將 data 分 3 群，我們則會透過這個函數將這 3 群資料的 hash 分散在 0 ~ 2^32-1 中的 3 個 slot 裡面，而 Consistent Hashing 就是「照著順時鐘方向走，遇到的第一個 Index 為 data 的 index」。假設我們從這個 Unsigned integer 的所在位置沿著順時鐘方向走，遇到的第一個 slot 的 Index 就是這個 Key 所映射的 Hash value，如圖中標示土黃色的部分：
+![](https://i.imgur.com/1FJb38r.png)
+但是，假設我們使用移除一個 slot 節點的 index 呢？
+傳統的 Hashing 可能就無法如 Consistent hasing 一樣，確保 hasing 的一致性，反而可能會造成像是移除一個 hash 就必須重新處理映射關係的問題。
+
+不過就我們的情況來看，與上述原理說明不同的是，我們採用的 hash function - keccak256 最後會產出 32 bytes，故下一章節的 pseudocode 會使用 32 bytes 的 hash 來進行分群。
