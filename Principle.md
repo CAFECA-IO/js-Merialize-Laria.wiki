@@ -68,7 +68,7 @@ Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(�
 2^4 node elements
 
 [keccak256(group1),keccak256(group2),keccak256(group3),0,0,0,0,0,0,0,0,0,0,0,0,0]
-
+-----
 ## Definition
 ### 證據樹
 ### Merkle Tree builder
