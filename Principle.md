@@ -57,9 +57,9 @@ Merkle Tree 被應用在 Bitcoin 、區塊鏈領域、分佈式存儲資料庫(�
 
 會依照 keccak 算出來的分群編號由最小到大的編號排列
 
-我們採用 element length 最接近 2^n for n = 0,1,2,...,20 的 2^n 解為儲存 data 的節點數 （也就是最後一層的節點數）而儲存方式採用 binary tree 的方式儲存
+我們採用 element length 最接近 2^n for n = 0,1,2,...,20 的 2^n 解為儲存 data 的節點數
 
-也就是假設 hash hex string 換算成 number 為如下：
+假設 hash hex string 換算成 number 為如下：
 
 [keccak256(group1),keccak256(group2),keccak256(group3),0,0,0,0,0,0,0,0,0] (3 nodes * 4)
 
