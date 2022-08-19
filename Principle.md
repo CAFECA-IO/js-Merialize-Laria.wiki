@@ -260,7 +260,7 @@ Class ConsistentHashing {
       function consistentHash(element) {...}
 }
 ```
-hashCalculator(elements): number [] // groupNumber and element + ? 做 hash
+hashCalculator(elements): number [] // groupNumber & element 所加上的 hashConfig 數字
 ```
 hashCalculator(elements) : number [] {
     
