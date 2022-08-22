@@ -82,7 +82,7 @@ class MerkleTree {
   
   // set type of tree elements
   zeroValue = 0;
-  nodeStorage: [] ; // Map index to value
+  nodeStorage: []; // Map index to value
   totalLeavesCounts: number;
   groupNumber: 0;
   consistentHashRing: consistentHashing;
