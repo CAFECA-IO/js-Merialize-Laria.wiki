@@ -82,7 +82,7 @@ class MerkleTree {
   
   // set type of tree elements
   zeroValue = 0;
-  nodeStorage: []; // Map index to value
+  nodeStorage: {}; // Map index to value
   totalLeavesCounts: number;
   groupNumber: 0;
   consistentHashRing: consistentHashing;
@@ -119,8 +119,7 @@ buildMerkleTree(groupNum, elements, hashConfig){
       // set levels = n;
       levels = n (from upper calculation);
       
-      // 算出層數後 -> 建立一個空 buffer
-      nodeStorage = Buffer.alloc( 32 * ( 2**(n-1) - 1 ) );
+      nodeStorage = {};
       
       // 並且把 buffer tree 由 預設值排好
       for loop from n level of nodes to 0 level of nodes:
@@ -135,7 +134,7 @@ buildMerkleTree(groupNum, elements, hashConfig){
       // 使用廣度優先排序 並由最後一層做到第一層
       for loop from n level of nodes to 0 level of nodes:
           for loop for loop index in n level:
-              use dataHashes and store hash in nodeStorage;
+              // use dataHashes and store hash in nodeStorage;
               if (index > ((3 * 2**n) - 2) &&  index < ((3 * 2**n) - 2) + this.groupNum):
                  // n level 的第一個 datahash to last element datahash
                  if(dataHash[i]!= RLP code):
