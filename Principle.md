@@ -150,7 +150,9 @@ buildMerkleTree(groupNum, elements, hashConfig){
                   store RLP code 
               else:
                   const nodeHash = do Hash(left child's index, right child's index);
-                  store nodeHash to nodeStorage
+                  const rlpCode = rlpConverter(value: string);
+                  store rlpCode; to nodeStorage;
+                  store nodeHash to nodeStorage;
               
 }
 ```
@@ -368,6 +370,15 @@ getGroupNumberAndConfig(): number[]
 getGroupNumberAndConfig(): number[] {
     return [this.groupNumber , hashConfig];
 }
+```
+### utils
+rlpConverter(value: string): string
+```
+rlpConverter(value: string): {
+    map rlpCode;
+    return rlpCode;
+}
+
 ```
 ### Sample
 
