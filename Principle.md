@@ -82,7 +82,6 @@ class MerkleTree {
   
   // set type of tree elements
   zeroValue = 0;
-  levels: number;
   nodeStorage: [] ; // Map index to value
   totalLeavesCounts: number;
   groupNumber: 0;
@@ -91,8 +90,6 @@ class MerkleTree {
   // constructor function
   constructor( groupNumber: number, nodeElements: buffer | string, hashFunction = defaultHashFunction ) {
     
-    // set levels, hashfunction, nodeStorage Map object, zero list and totalLeavesCounts
-    levels = 0;
     hashLeftAndRight = hashFunction;
     totalLeavesCounts = 0;
     groupNum = 0;
@@ -102,7 +99,6 @@ class MerkleTree {
       
       // set totalLeavesCounts, level
       set totalLeavesCounts = nodeElements.length;
-      set level = 0;
       consistentHashRing = new consistentHashing(nodeElements);
       groupNum = this.consistentHashRing.getGroupNumberAndConfig()[0];
       hashConfig = this.consistentHashRing.getGroupNumberAndConfig()[1];
