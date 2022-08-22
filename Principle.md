@@ -339,14 +339,49 @@ proofIndexNode(index){
 ```
 dataToEvidence
 ```
-dataToEvidence( dataElement: string | Buffer, elementList: string [] | Buffer [] ): {
-    
+dataToEvidence( hashList: string [], data: string | Buffer ): {
+
+    let node = data;
+    let sortedHashList = [];
+
+    for loop element in hashList:
+        get element index in nodeStorage
+        add element to sortedHashList by the order of sorted index
+        if no index:
+            return -1;
+
+
+    for loop range(0 , hashList.length):
+        node = keccak256(node, sortedHashList[i]);
+    // get root node, if node === nodeStorage[0], return tree
+    if (node === nodeStorage[0]) {
+        return getFullEvidence();
+    }
+
 }
 ```
 nodeToEvidence
 ```
-nodeToEvidence( hashElement: string | Buffer, hashList: string [] | Buffer [] ): {
-    
+nodeToEvidence( hashList: string [] | Buffer [], hashElement: string | Buffer ): {
+
+    let node = hashElement;
+    let sortedHashList = [];
+
+    for loop element in hashList:
+        get element index in nodeStorage
+        add element to sortedHashList by the order of sorted index
+        if no index:
+            return -1;
+
+
+    for loop range(0 , hashList.length):
+        node = keccak256(node, sortedHashList[i]);
+
+    // get root node, if node === nodeStorage[0], return tree
+    if (node === nodeStorage[0]) {
+        return getFullEvidence();
+    }    
+
 }
 ``` 
 ----
