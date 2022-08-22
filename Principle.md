@@ -308,17 +308,7 @@ preOrder(index): {
 ```
 
 ### Prover
-// 檢測 tree 是否有被竄改
-proof(root_hash):
-```
-proof(root_hash){
-    const rootHash = Hash(nodeStorage[1], nodeStorage[2])
-    if root_hash === rootHash:
-        return true;
-    else:
-        return false;
-}
-```
+
 // 檢測某 index 的 node 是否存在在樹上
 proofIndexNode(index):
 
