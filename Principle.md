@@ -273,7 +273,9 @@ removeNodes(value: number): boolean {
 }
 ```
 
-### getFullEvidence(): hexstring
+### getter
+ 
+getFullEvidence(): hexstring
 ```
 function getFullEvidence() {
    let nodesWithRlp = []
@@ -289,7 +291,7 @@ function getFullEvidence() {
    return  Buffer.from([groupNum , nodeStorage[0] , hashConfig] + preOrder(0));
 }
 ```
-### getPartialEvidence(): hexstring
+getPartialEvidence(): hexstring
 ```
 getPartialEvidence() {
   return 32 bytes (Buffer.from([groupNum , nodeStorage[0] , hashConfig]));
