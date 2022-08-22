@@ -135,7 +135,7 @@ buildMerkleTree(groupNum, elements, hashConfig){
       for loop from n level of nodes to 0 level of nodes:
           for loop for loop index in n level:
               // use dataHashes and store hash in nodeStorage;
-              if (index > ((3 * 2**n) - 2) &&  index < ((3 * 2**n) - 2) + this.groupNum):
+              if (index > ((3 * 2**n) - 2)):
                  // n level 的第一個 datahash to last element datahash
                  if(dataHash[i]!= RLP code):
                      store dataHashes[index] to nodeStorage[index];
