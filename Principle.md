@@ -337,13 +337,13 @@ proofIndexNode(index){
         return true;
 }
 ```
-### contextToEvidence
+dataToEvidence
 ```
 dataToEvidence( dataElement: string | Buffer, elementList: string [] | Buffer [] ): {
     
 }
 ```
-### nodeToEvidence
+nodeToEvidence
 ```
 nodeToEvidence( hashElement: string | Buffer, hashList: string [] | Buffer [] ): {
     
