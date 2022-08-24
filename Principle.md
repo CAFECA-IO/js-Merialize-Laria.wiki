@@ -187,7 +187,7 @@ const Keccak = require('@cafeca/keccak');
 const keccak256 = new Keccak('keccak256'); 
 hashMerkle(leftString: string, rightString: string) {
 
-    const Hash = new keccak('keccak256').update(leftString hash ||rightString hash);
+    const Hash = new keccak('keccak256').update(leftString + rightString );
     return Hash;
 
 }
@@ -329,34 +329,60 @@ proofIndexNode(index){
         return true;
 }
 ```
-getPartialEvidenceByData( data: string | Buffer )
+getPartialEvidenceByData( data: string | Buffer ): string [] 
 ```
-getPartialEvidenceByData( data: string | Buffer ): {
+getPartialEvidenceByData( data: string | Buffer ): string [] {
 
     // get sort (hashConfig) 
-    let sort = this.consistentHashRing.getGroupSizeAndSort()[1];
+    const sort = this.consistentHashRing.getGroupSizeAndSort()[1];
     // get index
+    const index = this.consistentHashRing.consistentHash(data);  
+    // get hash
+    const hash = this.hashMerkle(data, sort);
+    // result = [];
+    let result = [];    
     
+    // find data in last level
+    if this.nodeStorage[index + 2^n-1] !== data:
+        return -1;
 
-    let node = data;
-    let sortedHashList = [];
+    // get evidence element from tree 
+    for loop siblings index to root index:
+        check bodeStorage[index + 2^n-1] is left child or right child:
+        if it's left child:
+           result.unshift(this.nodeStorage[index], this.nodeStorage[index+1])
+        else:
+           result.unshift(this.nodeStorage[index-1], this.nodeStorage[index])
 
-    for loop element in hashList:
-        get element index in nodeStorage
-        add element to sortedHashList by the order of sorted index
-        if no index:
-            return -1;
-
-
-    for loop range(0 , hashList.length):
-        node = keccak256(node, sortedHashList[i]);
-    // get root node, if node === nodeStorage[0], return tree
-    if (node === nodeStorage[0]) {
-        return getFullEvidence();
-    }
-
+    return result;
 }
 ```
+getPartialEvidenceByHash( hash: string | Buffer ): string []
+```
+getPartialEvidenceByHash( hash: string | Buffer ): string []{
+
+    // get sort (hashConfig) 
+    const sort = this.consistentHashRing.getGroupSizeAndSort()[1];
+
+    // result = [];
+    let result = [];    
+    
+    find hash in last level
+    if this.nodeStorage[index + 2^n-1] !== data:
+        return [-1];
+
+    // get evidence element from tree 
+    for loop siblings index to root index:
+        check bodeStorage[index + 2^n-1] is left child or right child:
+        if it's left child:
+           result.unshift(this.nodeStorage[index], this.nodeStorage[index+1])
+        else:
+           result.unshift(this.nodeStorage[index-1], this.nodeStorage[index])
+
+    return result;
+}
+```
+// verify
 nodeToEvidence
 ```
 nodeToEvidence( hashList: string [] | Buffer [], hashElement: string | Buffer ): {
