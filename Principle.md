@@ -322,9 +322,14 @@ proofIndexNode(index){
         return true;
 }
 ```
-dataToEvidence
+getPartialEvidence( data: string | Buffer )
 ```
-dataToEvidence( hashList: string [], data: string | Buffer ): {
+getPartialEvidence( data: string | Buffer ): {
+
+    // get sort (hashConfig) 
+    let sort = this.consistentHashRing.getGroupSizeAndSort()[1];
+    // get index
+    
 
     let node = data;
     let sortedHashList = [];
@@ -376,8 +381,8 @@ nodeToEvidence( hashList: string [] | Buffer [], hashElement: string | Buffer ):
 Class ConsistentHashing {
       
       nodeElements : Buffer [];
-      groupNumber : number;
-      hashConfig : number;
+      groupSize : number;
+      sort : number;
 
       constructor( elementsList : Buffer []) { 
           this.nodeElements = elementsList;
@@ -387,7 +392,7 @@ Class ConsistentHashing {
       function consistentHash(element) {...}
 }
 ```
-hashCalculator(elements): number [] // groupNumber & element 所加上的 hashConfig 數字
+hashCalculator(elements): number [] // groupSize & element 所加上的 sort (hashConfig) 數字
 ```
 hashCalculator(elements) : number [] {
     
@@ -413,8 +418,8 @@ hashCalculator(elements) : number [] {
  
     } 
     
-    this.hashConfig = count;
-    this.groupNumber = groupNumber;
+    this.sort = count;
+    this.groupSize = groupNumber;
 
 }
 ```
@@ -422,16 +427,16 @@ consistentHash(element): string
 ```
 function consistentHash(element) {
  
-    const result = (keccak256(element+hashConfig) mod this.groupNumber);
+    const result = (keccak256(element+sort) mod this.groupSize);
     // return index
     return result;
 
 }
 ```
-getGroupNumberAndConfig(): number[]
+getGroupSizeAndSort(): number[]
 ```
-getGroupNumberAndConfig(): number[] {
-    return [this.groupNumber , hashConfig];
+getGroupSizeAndSort(): number[] {
+    return [this.groupSize , this.sort];
 }
 ```
 ### utils
