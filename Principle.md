@@ -109,9 +109,9 @@ class MerkleTree {
    }
 
 ```
-### buildMerkleTree(groupNum, elements, hashConfig)
+### buildMerkleTree(groupSize, elements, sort)
 ```
-buildMerkleTree(groupNum, elements, hashConfig){
+buildMerkleTree(groupSize, elements, sort){
 
       // 計算 level 有多少層
       calculate (2^n - groupNum  for n = 0,1,2...,20) 最小正數 result  
@@ -128,7 +128,7 @@ buildMerkleTree(groupNum, elements, hashConfig){
               store nodeHash in nodeStorage[index];
 
       // 遍歷 Merkle tree
-      const dataHashes = getDataBlockHash(groupNum, elements, hashConfig);
+      const dataHashes = getDataBlockHash(groupSize, elements, sort);
 
       let i = 0;
       // 使用廣度優先排序 並由最後一層做到第一層
@@ -153,21 +153,21 @@ buildMerkleTree(groupNum, elements, hashConfig){
               
 }
 ```
-### getDataBlockHash(groupNum, elements, hashConfig) : string []
+### getDataBlockHash(groupSize, elements, sort) : string []
 ```
-getDataBlockHash(groupNum, elements) : string [] {
+getDataBlockHash(groupSize, elements) : string [] {
     
     // string array to store data
     let dataBlockHash = [];
 
     for loop ele in elements:
         // 填寫 DataHash in dataBlockHash 中
-        dataBlockHash[this.consistentHashRing.consistentHash(ele)] = keccak256(ele + hashConfig);
+        dataBlockHash[this.consistentHashRing.consistentHash(ele)] = keccak256(ele + hashSize);
     
     // 填補 RLP code to zeroRLPBuffer
     const zeroRlpCode = rlpCodeConverter(0);
     let zeroRlpArray = [];
-    for loop element length to groupNum:
+    for loop element length to groupSize:
         fill zeroRLPArray with RLP code;
     
     // get finalbuffer data
@@ -187,7 +187,7 @@ const Keccak = require('@cafeca/keccak');
 const keccak256 = new Keccak('keccak256'); 
 hashMerkle(leftString: string, rightString: string) {
 
-    const Hash = new keccak('keccak256').update(leftString + rightString );
+    const Hash = new keccak('keccak256').update( String.concat(leftString, rightString) );
     return Hash;
 
 }
