@@ -317,10 +317,10 @@ preOrder(index): {
 ### Prover
 
 // 檢測某 index 的 node 是否存在在樹上
-proofIndexNode(index):
+proofIndexNode(index): boolean
 
 ```
-proofIndexNode(index){
+proofIndexNode(index): boolean{
     for loop to parents until reach the root:
         do Hash(index of node's hash ,siblings hash);
     if roothash!= previous root hash:
