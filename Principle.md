@@ -153,7 +153,7 @@ buildMerkleTree(groupSize, elements, sort){
               
 }
 ```
-### getDataBlockHash(groupSize, elements, sort) : string []
+### getDataBlockHash(groupSize, elements) : string []
 ```
 getDataBlockHash(groupSize, elements) : string [] {
     
