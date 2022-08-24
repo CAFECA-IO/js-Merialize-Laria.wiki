@@ -382,28 +382,38 @@ getPartialEvidenceByHash( hash: string | Buffer ): string []{
     return result;
 }
 ```
-// verify
-nodeToEvidence
+## verify
+verifyNodeByData
 ```
-nodeToEvidence( hashList: string [] | Buffer [], hashElement: string | Buffer ): {
+verifyNodeByData( data: string | Buffer , hashList: string [] | Buffer [] ): boolean{
 
-    let node = hashElement;
+    let nodeHash = this.hashMerkle(data);
     let sortedHashList = [];
 
     for loop element in hashList:
-        get element index in nodeStorage
-        add element to sortedHashList by the order of sorted index
-        if no index:
-            return -1;
+        nodeHash = this.hashMerkle(nodeHash,hashList[i]);
 
+    if nodeHash === this.nodeStorage[0]:
+        return true;
+    else:
+        return false;
 
-    for loop range(0 , hashList.length):
-        node = keccak256(node, sortedHashList[i]);
+}
+``` 
+verifyNodeByHash
+```
+verifyNodeByHash( hash: string | Buffer , hashList: string [] | Buffer [] ): boolean{
 
-    // get root node, if node === nodeStorage[0], return tree
-    if (node === nodeStorage[0]) {
-        return getFullEvidence();
-    }    
+    let nodeHash = hash;
+    let sortedHashList = [];
+
+    for loop element in hashList:
+        nodeHash = this.hashMerkle(nodeHash,hashList[i]);
+
+    if nodeHash === this.nodeStorage[0]:
+        return true;
+    else:
+        return false;
 
 }
 ``` 
