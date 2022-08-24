@@ -329,9 +329,9 @@ proofIndexNode(index){
         return true;
 }
 ```
-getPartialEvidence( data: string | Buffer )
+getPartialEvidenceByData( data: string | Buffer )
 ```
-getPartialEvidence( data: string | Buffer ): {
+getPartialEvidenceByData( data: string | Buffer ): {
 
     // get sort (hashConfig) 
     let sort = this.consistentHashRing.getGroupSizeAndSort()[1];
