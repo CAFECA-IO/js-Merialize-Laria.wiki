@@ -292,7 +292,14 @@ getPartialEvidence() {
   return 32 bytes (Buffer.from([groupNum , nodeStorage[0] , hashConfig]));
 }
 ```
-
+doPreOrder(elements, rootIndex): string []
+```
+doPreOrder(elements, rootIndex) {
+    const items = elements;
+    let result = [];
+    preOrder(index);
+}
+```
 preOrder(index): string []
 ```
 // input root index first
