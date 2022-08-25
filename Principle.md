@@ -9,7 +9,7 @@
       group       keccak 256 root hash       hash           leafs
       size              26 byte              salt   (32 * (2^(n+1)-2) - RLP code remaining bytes) bytes
 ```
-- Partial evidence:
+- Merkle Root:
 ```
        0F 34567............................. FFFF 
       |--|--------------....----------------|----|
