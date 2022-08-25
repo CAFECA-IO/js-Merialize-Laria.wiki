@@ -7,14 +7,14 @@
        0F 1234567..........................F FFFF 12345................................................F
       |--|--------------....----------------|----|-----------...----------------------------------------| 
       group       keccak 256 root hash       hash           leafs
-      size              32 byte              config   (32 * (2^(n+1)-2) - RLP code remaining bytes) bytes
+      size              26 byte              salt   (32 * (2^(n+1)-2) - RLP code remaining bytes) bytes
 ```
 - Partial evidence:
 ```
        0F 34567............................. FFFF 
       |--|--------------....----------------|----|
       group       keccak 256 root hash       hash           
-      size 26 byte(減去前 2bytes,後 4bytes)   config  
+      size   26 byte(減去前 2bytes, 後 4bytes) salt  
 ```
 
 ## Principle
