@@ -338,25 +338,9 @@ getPartialEvidenceByData( data: string | Buffer , fullTree: string [] | Buffer [
     // get index
     const index = this.consistentHash(data);  
     // get hash
-    const hash = this.hashMerkle(data, sort);
-    // result = [];
-    let result = [];    
+    const hash = this.hashMerkle(data, sort);  
     
-    remove groupSize and sort from fullTree;
-
-    // find data in last level
-    if fullTree[index + 2^n-1] !== data:
-        return -1;
-     
-    transfer fullTree from preorder to original format;
-
-    // get evidence element from tree 
-    for loop siblings index to root index:
-        check fullTree[index + 2^n-1] is left child or right child:
-        if it's left child:
-           result.unshift(fullTree[index], fullTree[index+1])
-        else:
-           result.unshift(fullTree[index-1], fullTree[index])
+    const result = getPartialEvidenceByHash(hash, fullTree);
 
     return result;
 }
