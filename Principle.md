@@ -114,7 +114,7 @@ class MerkleTree {
 buildMerkleTree(groupSize, elements, sort){
 
       // 計算 level 有多少層
-      calculate (2^n - groupNum  for n = 0,1,2...,20) 最小正數 result  
+      calculate (2^n - groupSize  for n = 0,1,2...,20) 最小正數 result  
 
       // set levels = n;
       levels = n (from upper calculation);
@@ -144,7 +144,7 @@ buildMerkleTree(groupSize, elements, sort){
                      // last null elements 
                      store RLP code to nodeStorage[index];
                      i++;
-              else if (index > ((3 * 2**n) - 2) + this.groupNum):
+              else if (index > ((3 * 2**n) - 2) + this.groupSize):
                   store RLP code to nodeStorage[index];
                   i++;
               else:
@@ -202,14 +202,14 @@ insertNodes():
 insertNodes(value: Buffer []) {
     // get original element and add sort 
     nodeElements add value
-    this.consistentHashRing = new ConsistentHashing(this.groupNum, nodeElements);
+    this.consistentHashRing = new ConsistentHashing(this.groupSize, nodeElements);
     
     // rebuild nodeStorage
-    groupNum = this.consistentHashRing.getGroupNumberAndConfig()[0];
-    hashConfig = this.consistentHashRing.getGroupNumberAndConfig()[1];
+    groupSize = this.consistentHashRing.getGroupSizeAndConfig()[0];
+    sort = this.consistentHashRing.getGroupSizeAndConfig()[1];
     
     // rebuild merkle tree
-    buildMerkleTree(groupNum, nodeElements, hashConfig);
+    buildMerkleTree(groupSize, nodeElements, sort);
 
     // store nodeStorage size to totalLeavesCount 
     totalLeavesCount = count nodeStorage nodes 
@@ -248,14 +248,14 @@ removeNodes(value: number): boolean {
     if (nodeElements contains value) {
         // get original element and add sort 
         nodeElements remove value
-        this.consistentHashRing = new ConsistentHashing(this.groupNum, nodeElements);
+        this.consistentHashRing = new ConsistentHashing(this.groupSize, nodeElements);
     
         // rebuild nodeStorage
-        groupNum = this.consistentHashRing.getGroupNumberAndConfig()[0];
-        hashConfig = this.consistentHashRing.getGroupNumberAndConfig()[1];
+        groupSize = this.consistentHashRing.getGroupSizeAndSort()[0];
+        sort = this.consistentHashRing.getGroupSizeAndSort()[1];
     
         // rebuild merkle tree
-        buildMerkleTree(groupNum, nodeElements, hashConfig);
+        buildMerkleTree(groupSize, nodeElements, sort);
 
         // store nodeStorage size to totalLeavesCount 
         totalLeavesCount = count nodeStorage nodes ;
@@ -283,13 +283,13 @@ function getFullEvidence() {
 
    let result = [];
    // add rlpcode to node
-   return  Buffer.from([groupNum , nodeStorage[0] , hashConfig] + preOrder(0));
+   return  Buffer.from([groupSize , nodeStorage[0] , sort] + preOrder(0));
 }
 ```
 getPartialEvidence(): hexstring
 ```
 getPartialEvidence() {
-  return 32 bytes (Buffer.from([groupNum , nodeStorage[0] , hashConfig]));
+  return 32 bytes (Buffer.from([groupSize , nodeStorage[0] , sort]));
 }
 ```
 doPreOrder(elements, rootIndex): string []
@@ -445,19 +445,19 @@ hashCalculator(elements): number [] // groupSize & element 所加上的 sort (ha
 ```
 hashCalculator(elements) : number [] {
     
-    const groupNumber = elements.length * 4;
+    const groupSize = elements.length * 4;
     let indexMap;
     let i = 0;
     let count = 0;
 
-    while(i < groupNumber) {
+    while(i < groupSize) {
 
-        if (keccak256(element) mod groupNumber not in indexMap):
+        if (keccak256(element) mod groupSize not in indexMap):
             if (count = 0) {
-                indexMap[keccak256(element) mod groupNumber] = keccak256(element);
+                indexMap[keccak256(element) mod groupSize] = keccak256(element);
             } else {
                 // 換個數字做 hash
-                indexMap[keccak256(element + count.toString()) mod groupNumber] = keccak256(element);
+                indexMap[keccak256(element + count.toString()) mod groupSize] = keccak256(element);
             }
             i = i + 1;
         else:
@@ -468,7 +468,7 @@ hashCalculator(elements) : number [] {
     } 
     
     this.sort = count;
-    this.groupSize = groupNumber;
+    this.groupSize = groupSize;
 
 }
 ```
