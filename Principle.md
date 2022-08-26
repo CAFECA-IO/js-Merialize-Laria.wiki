@@ -283,7 +283,7 @@ function getFullEvidence() {
 
    let result = [];
    // add rlpcode to node
-   return  Buffer.from([groupSize , nodeStorage[0] , sort] + preOrder(0));
+   return  Buffer.from([groupSize , nodeStorage[0] , sort] + doPreOrder(nodesWithRlp , 0));
 }
 ```
 getMerkleRoot(): hexstring
