@@ -388,12 +388,11 @@ verifyNodeByHash
 verifyNodeByHash( hash: string | Buffer , hashList: string [] | Buffer [] ): boolean{
 
     let nodeHash = hash;
-    let sortedHashList = [];
 
     for loop element in hashList:
         nodeHash = this.hashMerkle(nodeHash,hashList[i]);
 
-    if nodeHash === this.nodeStorage[0]:
+    if nodeHash === this.hashList[0]:
         return true;
     else:
         return false;
