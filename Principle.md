@@ -445,7 +445,9 @@ hashCalculator(elements): number [] // groupSize & element 所加上的 sort (ha
 ```
 hashCalculator(elements) : number [] {
     
-    const groupSize = elements.length * 4;
+    # initialize the param
+    slotSize = 2^n && slotSize > elements.length * 4
+    const groupSize = minimal(slotSize);
     let indexMap;
     let i = 0;
     let count = 0;
