@@ -394,15 +394,8 @@ verifyNodeByData
 verifyNodeByData( data: string | Buffer , hashList: string [] | Buffer [] ): boolean{
 
     let nodeHash = this.hashMerkle(data);
-    let sortedHashList = [];
-
-    for loop element in hashList:
-        nodeHash = this.hashMerkle(nodeHash,hashList[i]);
-
-    if nodeHash === this.nodeStorage[0]:
-        return true;
-    else:
-        return false;
+    const result = verifyNodeByHash( nodeHash , hashList );
+    return result;
 
 }
 ``` 
