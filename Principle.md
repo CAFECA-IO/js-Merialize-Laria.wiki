@@ -205,8 +205,8 @@ insertNodes(value: Buffer []) {
     this.consistentHashRing = new ConsistentHashing(this.groupSize, nodeElements);
     
     // rebuild nodeStorage
-    groupSize = this.consistentHashRing.getGroupSizeAndConfig()[0];
-    sort = this.consistentHashRing.getGroupSizeAndConfig()[1];
+    groupSize = this.consistentHashRing.getGroupSizeAndSort()[0];
+    sort = this.consistentHashRing.getGroupSizeAndSort()[1];
     
     // rebuild merkle tree
     buildMerkleTree(groupSize, nodeElements, sort);
