@@ -405,16 +405,17 @@ verifyNodeByHash( hash: string | Buffer , hashList: string [] | Buffer [] ): boo
 ```
 Class ConsistentHashing {
       
-      nodeElements : Buffer [];
+      nodeElements : string [];
       groupSize : number;
       sort : number;
 
-      constructor( elementsList : Buffer []) { 
+      constructor( elementsList : string []) { 
           this.nodeElements = elementsList;
           this.hashCalculator(elements);
       }
       function hashCalculator(elements) {...}
       function consistentHash(element) {...}
+      function getGroupSizeAndSort() {...}
 }
 ```
 hashCalculator(elements): number [] // groupSize & element 所加上的 sort (hashConfig) 數字
