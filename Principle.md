@@ -329,9 +329,9 @@ proofIndexNode(index): boolean{
         return true;
 }
 ```
-getPartialEvidenceByData( data: string | Buffer , fullTree: string [] | Buffer [] ): string [] 
+getPartialEvidenceByData( data: string | Buffer , fullTree: string [] | Buffer [] , Encoding : string ): string [] 
 ```
-getPartialEvidenceByData( data: string | Buffer , fullTree: string [] | Buffer [] ): string [] {
+getPartialEvidenceByData( data: string | Buffer , fullTree: string [] | Buffer [] , Encoding : string ): string [] {
 
     // get sort (hashConfig) 
     const sort = get sort from fullTree;
@@ -345,9 +345,10 @@ getPartialEvidenceByData( data: string | Buffer , fullTree: string [] | Buffer [
     return result;
 }
 ```
-getPartialEvidenceByHash( hash: string | Buffer , fullTree: string [] | Buffer [] ): string []
+getPartialEvidenceByHash( hash: string | Buffer , fullTree: string [] | Buffer [] , Encoding : string ): string []
 ```
-getPartialEvidenceByHash( hash: string | Buffer , fullTree: string [] | Buffer [] ): string [] {
+getPartialEvidenceByHash( hash: string | Buffer , fullTree: string [] | Buffer [] , Encoding = "Buffer" ): Buffer [] {
+    // Encoding = json, buffer, hexstring
 
     // result = [];
     let result = [];    
