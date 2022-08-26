@@ -286,7 +286,7 @@ function getFullEvidence() {
    return  Buffer.from([groupSize , nodeStorage[0] , sort] + preOrder(0));
 }
 ```
-getPartialEvidence(): hexstring
+getMerkleRoot(): hexstring
 ```
 getPartialEvidence() {
   return 32 bytes (Buffer.from([groupSize , nodeStorage[0] , sort]));
